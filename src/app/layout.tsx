@@ -106,12 +106,17 @@ export default function RootLayout({
           </>
         )}
         {ADSENSE_CLIENT_ID && (
-          <Script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
-            crossOrigin="anonymous"
-            strategy="afterInteractive"
-          />
+          <>
+            <Script
+              async
+              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+              crossOrigin="anonymous"
+              strategy="afterInteractive"
+            />
+            <Script id="adsense-auto-ads-init" strategy="lazyOnload">
+              {`(adsbygoogle=window.adsbygoogle||[]).push({google_ad_client:"${ADSENSE_CLIENT_ID}",enable_page_level_ads:true});`}
+            </Script>
+          </>
         )}
         <AnalyticsEvents />
         <WebVitalsReporter />
