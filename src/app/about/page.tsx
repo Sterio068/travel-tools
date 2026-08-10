@@ -23,6 +23,9 @@ export default function AboutPage() {
           台灣每年有超過 1,700 萬人次出國旅遊，但旅遊相關資訊往往分散在各個網站。我們希望提供一個簡單、好用的一站式平台，讓每個旅客都能快速找到需要的資訊。
         </p>
 
+        <h2 className="text-2xl font-bold text-brand-900 mt-8 mb-4">維護責任</h2>
+        <p>本站由 SterioCheng 維護與編輯。內容以公開官方資料及可查核來源整理；不提供移民、法律、保險或財務的個案建議。</p>
+
         <h2 className="text-2xl font-bold text-brand-900 mt-8 mb-4">資料來源</h2>
         <ul className="list-disc pl-6 space-y-2">
           <li>匯率資料：即時匯率 API + 台灣銀行牌告匯率</li>

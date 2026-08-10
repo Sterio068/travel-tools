@@ -16,7 +16,7 @@ export default function EditorialPolicyPage() {
       </h1>
 
       <div className="space-y-6 text-brand-800 text-base md:text-lg leading-relaxed">
-        <p>最後更新日期：2026 年 5 月 25 日</p>
+        <p>最後更新日期：2026 年 7 月 31 日 · 維護與編輯：SterioCheng</p>
         <p>
           旅遊實用工具站以台灣旅客的行前準備需求為核心，整理匯率、簽證、時差、行李、退稅、插頭電壓等資訊。
           我們的目標是提供好理解、可查證、方便使用的旅遊工具與文章，但所有資訊仍可能因各國政策或服務條款變動而調整。

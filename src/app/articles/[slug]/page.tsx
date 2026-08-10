@@ -7,6 +7,7 @@ import { ArticleToolCards } from "@/components/articles/ArticleToolCards";
 import { ARTICLES, CATEGORY_LABELS, CATEGORY_COLORS, getRelatedArticles } from "@/lib/articles";
 import { getArticleToolRecommendations } from "@/lib/article-tool-recommendations";
 import { buildPageMetadata, articleSchema, SITE_URL } from "@/lib/seo";
+import { getArticleSourceGuide } from "@/data/article-source-guidance";
 import Link from "next/link";
 
 export function generateStaticParams() {
@@ -32,6 +33,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   const related = getRelatedArticles(slug, 3);
   const toolRecommendations = getArticleToolRecommendations(article);
+  const sourceGuide = getArticleSourceGuide(article.category);
   const articleUrl = `${SITE_URL}/articles/${slug}`;
 
   let Content;
@@ -67,6 +69,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             {article.title}
           </h1>
           <div className="flex items-center gap-4 text-sm text-slate-500">
+            <span>維護：SterioCheng</span>
             <span>發布 {article.publishedAt}</span>
             {article.updatedAt && article.updatedAt !== article.publishedAt && (
               <span>更新 {article.updatedAt}</span>
@@ -78,6 +81,33 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <div className="prose-travel">
           <Content />
         </div>
+
+        <section
+          aria-labelledby="article-source-guide"
+          className="mt-10 rounded-[8px] border border-brand-100 bg-[var(--color-surface-card)] p-5 md:p-6"
+        >
+          <h2 id="article-source-guide" className="text-xl font-bold text-brand-900">
+            資料依據與使用限制
+          </h2>
+          <p className="mt-3 text-sm leading-7 text-brand-700">{sourceGuide.summary}</p>
+          <ul className="mt-4 space-y-2 text-sm text-brand-700">
+            {sourceGuide.links.map((source) => (
+              <li key={source.href}>
+                <a
+                  href={source.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-brand-600 underline underline-offset-2 hover:text-brand-800"
+                >
+                  {source.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 border-t border-brand-100 pt-4 text-sm leading-7 text-slate-600">
+            {sourceGuide.limitation} 詳細編輯原則請參考 <Link href="/editorial-policy" className="font-semibold text-brand-600 underline underline-offset-2">編輯政策</Link>。
+          </p>
+        </section>
 
         <ShareButtons title={article.title} url={articleUrl} />
       </article>

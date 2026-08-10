@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     "打包清單",
     "退稅",
   ],
-  authors: [{ name: "旅遊實用工具站" }],
+  authors: [{ name: "SterioCheng", url: `${SITE_URL}/about` }],
   openGraph: {
     type: "website",
     locale: "zh_TW",

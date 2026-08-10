@@ -174,7 +174,7 @@ export function articleSchema(article: {
     },
     datePublished: article.publishedAt,
     dateModified: article.updatedAt || article.publishedAt,
-    author: { "@type": "Organization", name: SITE_NAME },
+    author: { "@type": "Person", name: "SterioCheng", url: `${SITE_URL}/about` },
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,

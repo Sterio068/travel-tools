@@ -252,6 +252,33 @@ export const ARTICLES: ArticleMeta[] = [
     publishedAt: "2026-04-08",
     readingMinutes: 7,
   },
+  {
+    slug: "schengen-entry-requirements",
+    title: "歐洲申根區入境規定 2026：簽證、ETIAS、海關注意事項",
+    description: "台灣護照持有人進入申根區的完整指南，含免簽 90 天規則、ETIAS 申請、必備文件與入境流程。",
+    category: "visa",
+    keywords: ["申根區", "歐洲入境", "申根簽證", "ETIAS", "歐洲旅行", "免簽"],
+    publishedAt: "2026-07-03",
+    readingMinutes: 9,
+  },
+  {
+    slug: "carry-on-luggage-guide",
+    title: "登機行李終極攻略：手提行李規定與打包技巧",
+    description: "各航空公司手提行李尺寸重量限制比較，登機行李液體規範、電子產品規定、打包技巧與不可放置物品清單。",
+    category: "packing",
+    keywords: ["登機行李", "手提行李", "航空行李規定", "登機打包", "隨身行李", "安檢"],
+    publishedAt: "2026-07-03",
+    readingMinutes: 8,
+  },
+  {
+    slug: "europe-budget-breakdown",
+    title: "歐洲自由行預算規劃：各城市每日花費完整估算",
+    description: "歐洲各城市每日花費參考（巴黎、倫敦、羅馬、布拉格等），住宿、餐飲、交通各項開銷拆解，附 10 天行程預算範例。",
+    category: "budget",
+    keywords: ["歐洲預算", "歐洲花費", "歐洲自由行", "旅遊預算", "省錢旅遊", "歐洲旅行"],
+    publishedAt: "2026-07-03",
+    readingMinutes: 9,
+  },
 ];
 
 export function getAllArticles(): ArticleMeta[] {
