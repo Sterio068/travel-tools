@@ -46,6 +46,9 @@ export const metadata: Metadata = {
     "退稅",
   ],
   authors: [{ name: "SterioCheng", url: `${SITE_URL}/about` }],
+  icons: {
+    icon: "/icon.svg",
+  },
   openGraph: {
     type: "website",
     locale: "zh_TW",
