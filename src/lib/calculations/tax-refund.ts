@@ -11,13 +11,22 @@ export interface TaxRefundResult {
   minPurchase: number;
   refundPercent: number;
   estimatedRefund: number;
+  /** 店家或退款業者收取的手續費比例（佔退稅金額 %） */
+  feePercent: number;
+  refundFee: number;
+  /** 扣除手續費後實際拿到的金額 */
+  netRefund: number;
   notes: string;
 }
 
 export function calculateTaxRefund(
   countryCode: string,
   purchaseAmount: number,
+  feePercent = 0,
 ): TaxRefundResult | null {
+  const fee = Number.isFinite(feePercent)
+    ? Math.min(Math.max(feePercent, 0), 100)
+    : 0;
   const country = COUNTRIES.find((c) => c.code === countryCode);
   if (!country) return null;
 
@@ -35,6 +44,9 @@ export function calculateTaxRefund(
       minPurchase: 0,
       refundPercent: 0,
       estimatedRefund: 0,
+      feePercent: fee,
+      refundFee: 0,
+      netRefund: 0,
       notes: taxRefund.notes || "此國家無退稅制度",
     };
   }
@@ -45,6 +57,8 @@ export function calculateTaxRefund(
   const estimatedRefund = meetsMinimum
     ? Math.round(purchaseAmount * refundPercent / 100)
     : 0;
+  const refundFee = Math.round(estimatedRefund * fee / 100);
+  const netRefund = estimatedRefund - refundFee;
 
   return {
     countryCode: country.code,
@@ -57,6 +71,9 @@ export function calculateTaxRefund(
     minPurchase,
     refundPercent,
     estimatedRefund,
+    feePercent: fee,
+    refundFee,
+    netRefund,
     notes: taxRefund.notes || "",
   };
 }

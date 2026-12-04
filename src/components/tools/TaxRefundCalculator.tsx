@@ -13,13 +13,15 @@ import {
 export default function TaxRefundCalculator() {
   const [countryCode, setCountryCode] = useState("");
   const [purchaseAmount, setPurchaseAmount] = useState("");
+  const [feePercent, setFeePercent] = useState("");
 
   const result: TaxRefundResult | null = useMemo(() => {
     if (!countryCode || !purchaseAmount) return null;
     const amount = parseFloat(purchaseAmount);
     if (isNaN(amount) || amount <= 0) return null;
-    return calculateTaxRefund(countryCode, amount);
-  }, [countryCode, purchaseAmount]);
+    const fee = parseFloat(feePercent);
+    return calculateTaxRefund(countryCode, amount, isNaN(fee) ? 0 : fee);
+  }, [countryCode, purchaseAmount, feePercent]);
 
   const statusColor = result
     ? result.refundAvailable && result.meetsMinimum
@@ -71,6 +73,26 @@ export default function TaxRefundCalculator() {
             }
           />
         </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            退款手續費（佔退稅金額 %，選填）
+          </label>
+          <Input
+            type="number"
+            min="0"
+            max="100"
+            step="0.1"
+            placeholder="例如 0，或店家公告的比例"
+            value={feePercent}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+              setFeePercent(e.target.value)
+            }
+          />
+          <p className="mt-1 text-xs text-gray-500">
+            日本 2026/11/1 起改為出境後退款，各店家與退款業者的手續費不同，結帳前可向店家確認。
+          </p>
+        </div>
       </Card>
 
       {/* 結果區 */}
@@ -104,6 +126,18 @@ export default function TaxRefundCalculator() {
               <p className="text-sm text-gray-500 mt-1">
                 退稅比例 {result.refundPercent}%
               </p>
+              {result.feePercent > 0 && (
+                <div className="mt-4 text-sm text-gray-600 space-y-1">
+                  <p>
+                    手續費 {result.feePercent}%：−{result.currencySymbol}
+                    {result.refundFee.toLocaleString()}
+                  </p>
+                  <p className="text-lg font-semibold text-green-700">
+                    實際拿到 {result.currencySymbol}
+                    {result.netRefund.toLocaleString()}
+                  </p>
+                </div>
+              )}
             </div>
           )}
 

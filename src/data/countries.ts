@@ -11,7 +11,7 @@ export const COUNTRIES: CountryInfo[] = [
     drinkingAge: 20, emergencyNumber: "110", drivingSide: "left",
     languages: ["日語"], flightHours: 3, bestMonths: [3, 4, 10, 11],
     entryRequirements: "需填寫 Visit Japan Web",
-    taxRefund: { available: true, minPurchase: 5000, refundPercent: 10, notes: "同一店家同日消費滿 ¥5,000（未稅）" },
+    taxRefund: { available: true, minPurchase: 5000, refundPercent: 10, notes: "2026/11/1 起改為先付含稅價、出境退款：同一店家同日滿 ¥5,000（未稅），購買日起 90 天內出境，託運前在機場終端機刷護照。食品飲料稅率 8%，實拿金額依店家手續費而定。" },
   },
   {
     code: "KR", flag: "🇰🇷", nameZh: "韓國", nameEn: "South Korea",
