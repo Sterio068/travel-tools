@@ -148,7 +148,7 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
       path: "/tools/tax-refund",
     },
     groupId: "money",
-    updatedAt: "2026-05-09",
+    updatedAt: "2026-12-04",
     primaryAction: "計算退稅金額",
     answerTitle: "退稅金額為什麼常低於法定稅率？",
     answer: "旅客實際拿到的退稅金額通常會扣掉退稅代辦手續費，所以會低於當地 VAT 或消費稅稅率。試算結果適合估算購物決策，實際以店家與退稅公司單據為準。",

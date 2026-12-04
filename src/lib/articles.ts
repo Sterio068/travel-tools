@@ -40,10 +40,11 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "japan-tax-refund-guide",
     title: "日本退稅完全指南：流程、門檻、注意事項",
-    description: "2026 最新日本退稅攻略，一次搞懂免稅與退稅的差別、消費門檻和退稅流程。",
+    description: "2026/11/1 起日本免稅改為先付稅、出境再退款。一次看懂新舊制差異、5,000 日圓門檻、90 天期限、機場刷護照流程與手續費。",
     category: "currency",
-    keywords: ["日本退稅", "免稅", "Tax Free", "日本購物"],
+    keywords: ["日本退稅", "日本退稅新制", "リファンド方式", "免稅", "Tax Free", "日本購物"],
     publishedAt: "2026-04-08",
+    updatedAt: "2026-12-04",
     readingMinutes: 8,
     country: "JP",
   },
