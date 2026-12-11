@@ -12,6 +12,10 @@ export interface CountryInfo {
   plugType: string[];
   voltage: number;
   frequency: number;
+  /** 全國頻率不一時的說明（例：日本東 50Hz、西 60Hz） */
+  frequencyNote?: string;
+  /** 顯示用頻率文字，預設為 `${frequency}Hz` */
+  frequencyLabel?: string;
   visaRequired: boolean;
   visaFreeDays?: number;
   tippingCulture: "none" | "optional" | "expected";
