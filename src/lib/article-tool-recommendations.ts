@@ -38,6 +38,7 @@ const ARTICLE_TOOL_OVERRIDES: Partial<Record<string, readonly string[]>> = {
   "jr-pass-guide-2026": ["/tools/flight-time", "/tools/budget", "/tools/timezone"],
   "passport-lost-overseas": ["/tools/travel-insurance", "/tools/visa", "/countries"],
   "esim-vs-sim-card": ["/tools/esim", "/tools/plug-voltage", "/tools/power-bank"],
+  "lunar-new-year-2027-travel": ["/tools/visa", "/tools/budget", "/tools/timezone"],
 };
 
 const TOOL_CTA_COPY: Record<string, { reason: string; cta: string }> = {

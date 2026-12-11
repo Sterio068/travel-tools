@@ -57,7 +57,7 @@ function buildCountryFaqs(country: CountryInfo, rate: number | undefined): FaqIt
   if (country.taxRefund.available) {
     faqs.push({
       question: `${country.nameZh}怎麼退稅？`,
-      answer: `${country.nameZh}退稅門檻${country.taxRefund.minPurchase ? ` ${country.currencySymbol} ${formatMoney(country.taxRefund.minPurchase)}` : "依店家而定"}，退稅比例約 ${country.taxRefund.refundPercent}%。${country.taxRefund.notes || ""}`,
+      answer: `${country.nameZh}退稅門檻${country.taxRefund.minPurchase ? ` ${country.currencySymbol} ${formatMoney(country.taxRefund.minPurchase)}${country.taxRefund.minPurchaseBasis ? `（${country.taxRefund.minPurchaseBasis}）` : ""}` : "依店家而定"}，退稅比例約 ${country.taxRefund.refundPercent}%。${country.taxRefund.notes || ""}`,
     });
   }
   faqs.push({
@@ -173,6 +173,7 @@ export default async function CountryPage({ params }: { params: Promise<{ code: 
             {country.taxRefund.minPurchase && (
               <p className="text-brand-800">
                 最低消費：<strong>{country.currencySymbol} {formatMoney(country.taxRefund.minPurchase)}</strong>
+                {country.taxRefund.minPurchaseBasis && `（${country.taxRefund.minPurchaseBasis}）`}
               </p>
             )}
             {country.taxRefund.notes && (

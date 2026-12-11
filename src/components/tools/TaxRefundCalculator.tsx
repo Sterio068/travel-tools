@@ -146,7 +146,8 @@ export default function TaxRefundCalculator() {
             {result.refundAvailable && !result.meetsMinimum && (
               <p>
                 最低消費門檻：{result.currencySymbol}
-                {result.minPurchase.toLocaleString()} （尚差{" "}
+                {result.minPurchase.toLocaleString()}
+                {result.minPurchaseBasis && `（${result.minPurchaseBasis}）`} （尚差{" "}
                 {result.currencySymbol}
                 {(
                   result.minPurchase - parseFloat(purchaseAmount)
@@ -161,7 +162,8 @@ export default function TaxRefundCalculator() {
             {result.refundAvailable && result.meetsMinimum && (
               <p>
                 最低消費門檻：{result.currencySymbol}
-                {result.minPurchase.toLocaleString()} ✓
+                {result.minPurchase.toLocaleString()}
+                {result.minPurchaseBasis && `（${result.minPurchaseBasis}）`} ✓
               </p>
             )}
 

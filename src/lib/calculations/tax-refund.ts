@@ -9,6 +9,8 @@ export interface TaxRefundResult {
   refundAvailable: boolean;
   meetsMinimum: boolean;
   minPurchase: number;
+  /** 門檻的計算基準，例如「未稅」 */
+  minPurchaseBasis: string;
   refundPercent: number;
   estimatedRefund: number;
   /** 店家或退款業者收取的手續費比例（佔退稅金額 %） */
@@ -42,6 +44,7 @@ export function calculateTaxRefund(
       refundAvailable: false,
       meetsMinimum: false,
       minPurchase: 0,
+      minPurchaseBasis: "",
       refundPercent: 0,
       estimatedRefund: 0,
       feePercent: fee,
@@ -69,6 +72,7 @@ export function calculateTaxRefund(
     refundAvailable: true,
     meetsMinimum,
     minPurchase,
+    minPurchaseBasis: taxRefund.minPurchaseBasis || "",
     refundPercent,
     estimatedRefund,
     feePercent: fee,
