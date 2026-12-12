@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Inter, Noto_Sans_TC } from "next/font/google";
+import localFont from "next/font/local";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { BottomNav } from "@/components/layout/BottomNav";
@@ -9,19 +9,15 @@ import { WebVitalsReporter } from "@/components/analytics/WebVitalsReporter";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ADSENSE_CLIENT_ID, GOOGLE_ANALYTICS_ID, SITE_URL } from "@/lib/env";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
+import "../fonts/noto-sans-tc.css";
 import "./globals.css";
 
-const inter = Inter({
+// 字型放在網站裡（src/fonts），建置時不再向 Google Fonts 下載；
+// Vercel 建置曾因抓不到 Google 字型而失敗。
+const inter = localFont({
+  src: "../fonts/inter-latin.woff2",
   variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const notoSansTC = Noto_Sans_TC({
-  variable: "--font-noto-sans-tc",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: "400 700",
   display: "swap",
 });
 
@@ -92,7 +88,7 @@ export default function RootLayout({
   return (
     <html
       lang="zh-TW"
-      className={`${inter.variable} ${notoSansTC.variable} h-full antialiased`}
+      className={`${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#F0FDFA] text-brand-900">
         <JsonLd data={organizationSchema()} />
