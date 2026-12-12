@@ -7,6 +7,11 @@ export const metadata = buildPageMetadata({
   path: "/contact",
 });
 
+const ISSUE_URL = `https://github.com/Sterio068/travel-tools/issues/new?${new URLSearchParams({
+  title: "旅遊實用工具站回報",
+  body: "頁面網址：\n問題描述：\n官方來源：\n",
+}).toString()}`;
+
 export default function ContactPage() {
   return (
     <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -15,20 +20,22 @@ export default function ContactPage() {
 
       <div className="space-y-6 text-brand-800 text-base md:text-lg leading-relaxed">
         <p>
-          如果你發現旅遊資訊需要更正、想建議新工具，或有合作洽詢，歡迎透過電子郵件與我們聯繫。
+          如果你發現旅遊資訊需要更正、想建議新工具，或有合作洽詢，歡迎透過下方的公開回報管道與我們聯繫。
           我們會優先處理影響旅客判斷的資料錯誤，例如簽證、入境、行李、退稅與安全相關資訊。
         </p>
 
         <section className="rounded-[8px] border border-brand-100 bg-[var(--color-surface-card)] p-6">
-          <h2 className="text-xl font-bold text-brand-900 mb-3">電子郵件</h2>
+          <h2 className="text-xl font-bold text-brand-900 mb-3">公開回報</h2>
           <p className="mb-4 text-brand-700">
-            來信時請附上相關頁面網址、你看到的問題，以及可參考的官方來源連結，方便我們查核。
+            回報會建立在本站的 GitHub 公開議題區（需要 GitHub 帳號），任何人都看得到。請附上相關頁面網址、你看到的問題與官方來源連結，並且不要寫入護照號碼、訂位代號、電話或其他個人資料。
           </p>
           <a
-            href="mailto:sterio068@gmail.com"
+            href={ISSUE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center px-5 py-2.5 rounded-[8px] bg-brand-500 text-slate-50 font-semibold hover:bg-brand-600 transition-colors"
           >
-            sterio068@gmail.com
+            到 GitHub 回報問題
           </a>
         </section>
 
@@ -57,7 +64,7 @@ export default function ContactPage() {
         <section>
           <h2 className="text-2xl font-bold text-brand-900 mt-8 mb-4">回覆時間</h2>
           <p>
-            一般來信會在 3 至 7 個工作天內回覆。若是重大政策變更或安全相關資訊，我們會優先查核並更新頁面。
+            一般回報會在 3 至 7 個工作天內回覆。若是重大政策變更或安全相關資訊，我們會優先查核並更新頁面。
           </p>
         </section>
 

@@ -14,12 +14,12 @@ export default function PrivacyPage() {
       <h1 className="text-3xl md:text-4xl font-extrabold text-brand-900 mb-6">隱私權政策</h1>
 
       <div className="space-y-6 text-brand-800 text-base leading-relaxed">
-        <p>最後更新日期：2026 年 5 月 25 日</p>
+        <p>最後更新日期：2026 年 12 月 12 日</p>
 
         <h2 className="text-xl font-bold text-brand-900 mt-6 mb-3">資料收集</h2>
         <p>本站不要求使用者註冊或登入。我們透過 Google Analytics 收集匿名的瀏覽統計資料（如頁面瀏覽次數、使用者所在地區等），用於改善網站內容與使用體驗。</p>
         <p>
-          若你透過 Email 主動聯絡我們，來信內容會用於回覆、查核資料、修正頁面或處理合作洽詢；除法律要求、網站安全或必要服務處理外，我們不會出售或出租你的個人資料。
+          若你透過聯絡頁的 GitHub 公開議題回報問題，內容會公開顯示，並只用於回覆、查核資料、修正頁面或處理合作洽詢，請勿在回報中提供個人資料；除法律要求、網站安全或必要服務處理外，我們不會出售或出租你的個人資料。
         </p>
 
         <h2 className="text-xl font-bold text-brand-900 mt-6 mb-3">Cookie 使用</h2>

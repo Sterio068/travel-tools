@@ -56,7 +56,8 @@ function getAdvice(
   plugTypes: string[],
   voltage: number,
   frequency: number,
-  compat: Compatibility
+  compat: Compatibility,
+  frequencyNote?: string
 ): string[] {
   const tips: string[] = [];
   const plugMatch = plugTypes.some((p) => TW_PLUG_TYPES.includes(p));
@@ -86,7 +87,9 @@ function getAdvice(
 
     if (frequency !== TW_FREQUENCY) {
       tips.push(
-        `當地頻率 ${frequency}Hz，台灣為 60Hz。一般電器不受影響，但含馬達的電器（如電動刮鬍刀）可能轉速不同。`
+        frequencyNote
+          ? `${frequencyNote}台灣為 60Hz；一般電器不受影響，但在 50Hz 地區，含馬達的電器（如電動刮鬍刀）可能轉速不同。`
+          : `當地頻率 ${frequency}Hz，台灣為 60Hz。一般電器不受影響，但含馬達的電器（如電動刮鬍刀）可能轉速不同。`
       );
     }
   }
@@ -136,7 +139,8 @@ export default function PlugVoltageChecker() {
     country.plugType,
     country.voltage,
     country.frequency,
-    compat
+    compat,
+    country.frequencyNote
   );
 
   return (
@@ -188,7 +192,7 @@ export default function PlugVoltageChecker() {
           <div className="text-center p-4 rounded-[8px] bg-brand-50/50">
             <p className="text-xs text-slate-500 mb-1">頻率</p>
             <p className="text-2xl font-bold text-brand-500">
-              {country.frequency}Hz
+              {country.frequencyLabel ?? `${country.frequency}Hz`}
             </p>
             <p className="text-xs text-slate-500 mt-2">
               台灣：{TW_FREQUENCY}Hz
@@ -277,7 +281,7 @@ export default function PlugVoltageChecker() {
                   {TW_FREQUENCY}Hz
                 </td>
                 <td className="py-2.5 text-center text-slate-600">
-                  {country.frequency}Hz
+                  {country.frequencyLabel ?? `${country.frequency}Hz`}
                 </td>
                 <td className="py-2.5 text-center">
                   {country.frequency === TW_FREQUENCY ? "✅" : "⚠️"}

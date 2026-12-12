@@ -71,7 +71,7 @@ export default function AboutPage() {
 
         <h2 className="text-2xl font-bold text-brand-900 mt-8 mb-4">聯絡我們</h2>
         <p>
-          如果你發現資料有誤、有功能建議，或有任何合作洽詢，歡迎來信：
+          如果你發現資料有誤、有功能建議，或有任何合作洽詢，請到聯絡頁回報：
         </p>
         <a
           href="/contact"

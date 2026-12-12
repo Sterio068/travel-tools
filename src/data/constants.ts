@@ -170,6 +170,9 @@ export const FLIGHT_COST_REFERENCE: Record<string, { budget: number; moderate: n
   MO: { budget: 3500, moderate: 7000 },
 };
 
+/** 靜態匯率的校正日期；頁面顯示靜態匯率時要一起標示 */
+export const STATIC_EXCHANGE_RATES_DATE = "2026-06-10";
+
 /** 靜態匯率（備用，正常應由 API 取得；2026-06-10 依 open.er-api.com TWD 牌價人工校正） */
 export const STATIC_EXCHANGE_RATES: Record<string, number> = {
   JPY: 0.1969,

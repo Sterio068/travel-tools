@@ -5,7 +5,8 @@ import { AdBanner } from "@/components/ads/AdBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { COUNTRIES, getCountryCodes } from "@/data/countries";
 import { AIRLINES } from "@/data/airlines";
-import { STATIC_EXCHANGE_RATES } from "@/data/constants";
+import { STATIC_EXCHANGE_RATES, STATIC_EXCHANGE_RATES_DATE } from "@/data/constants";
+import { ARTICLES } from "@/lib/articles";
 import { buildPageMetadata, type FaqItem } from "@/lib/seo";
 import { formatMoney, formatRate } from "@/lib/format";
 import { FaqSection } from "@/components/seo/FaqSection";
@@ -31,12 +32,12 @@ function buildCountryFaqs(country: CountryInfo, rate: number | undefined): FaqIt
   if (rate) {
     faqs.push({
       question: `1 ${country.currency} 等於多少台幣？`,
-      answer: `以最近更新的匯率計算，1 ${country.currency} 約等於 ${formatRate(rate)} 台幣。實際兌換金額會依銀行、換匯管道而異。`,
+      answer: `以本站 ${STATIC_EXCHANGE_RATES_DATE} 校正的參考匯率計算，1 ${country.currency} 約等於 ${formatRate(rate)} 台幣。即時匯率請用匯率換算工具查詢，實際兌換金額會依銀行、換匯管道而異。`,
     });
   }
   faqs.push({
     question: `${country.nameZh}插頭和台灣一樣嗎？`,
-    answer: `${country.nameZh}使用 Type ${country.plugType.join("/")} 插頭，電壓 ${country.voltage}V、${country.frequency}Hz。${
+    answer: `${country.nameZh}使用 Type ${country.plugType.join("/")} 插頭，電壓 ${country.voltage}V、${country.frequencyLabel ?? `${country.frequency}Hz`}。${country.frequencyNote ? `${country.frequencyNote}` : ""}${
       country.plugType.includes("A") && country.voltage === 110
         ? "和台灣相同，不需轉接頭。"
         : country.plugType.includes("A") || country.plugType.includes("B")
@@ -122,6 +123,7 @@ export default async function CountryPage({ params }: { params: Promise<{ code: 
   };
 
   const faqs = buildCountryFaqs(country, rate);
+  const countryArticles = ARTICLES.filter((a) => a.country === country.code);
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -147,9 +149,9 @@ export default async function CountryPage({ params }: { params: Promise<{ code: 
         <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
           <InfoRow icon="🛂" label="簽證" value={country.visaRequired ? "需辦簽證" : `免簽 ${country.visaFreeDays || ""} 天`} />
           <InfoRow icon="💱" label="貨幣" value={`${country.currencyName} (${country.currency}) ${country.currencySymbol}`} />
-          <InfoRow icon="💰" label="匯率" value={rate ? `1 ${country.currency} ≈ NT$ ${formatRate(rate)}` : "請查詢最新匯率"} />
+          <InfoRow icon="💰" label="匯率" value={rate ? `1 ${country.currency} ≈ NT$ ${formatRate(rate)}（${STATIC_EXCHANGE_RATES_DATE} 參考值）` : "請查詢最新匯率"} />
           <InfoRow icon="🕐" label="時差" value={country.timeDiffFromTW > 0 ? `比台灣快 ${country.timeDiffFromTW} 小時` : country.timeDiffFromTW < 0 ? `比台灣慢 ${Math.abs(country.timeDiffFromTW)} 小時` : "與台灣相同"} />
-          <InfoRow icon="🔌" label="插頭" value={`Type ${country.plugType.join(", ")} · ${country.voltage}V ${country.frequency}Hz`} />
+          <InfoRow icon="🔌" label="插頭" value={`Type ${country.plugType.join(", ")} · ${country.voltage}V ${country.frequencyLabel ?? `${country.frequency}Hz`}`} />
           <InfoRow icon="🗣️" label="語言" value={country.languages.join(", ")} />
           <InfoRow icon="🍺" label="飲酒年齡" value={`${country.drinkingAge} 歲`} />
           <InfoRow icon="🚗" label="駕駛方向" value={country.drivingSide === "left" ? "靠左行駛" : "靠右行駛"} />
@@ -267,6 +269,22 @@ export default async function CountryPage({ params }: { params: Promise<{ code: 
           </Link>
         </div>
       </div>
+
+      {countryArticles.length > 0 && (
+        <div className="mb-6 rounded-[8px] border border-brand-100 bg-[var(--color-surface-card)] p-6 md:p-8">
+          <h2 className="text-xl font-bold text-brand-900 mb-4">📖 {country.nameZh}旅遊文章</h2>
+          <ul className="space-y-3">
+            {countryArticles.map((article) => (
+              <li key={article.slug}>
+                <Link href={`/articles/${article.slug}`} className="font-semibold text-brand-700 hover:text-brand-900 underline underline-offset-2">
+                  {article.title}
+                </Link>
+                <p className="text-sm text-slate-500 mt-1">{article.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <FaqSection title={`${country.nameZh}旅遊常見問題`} faqs={faqs} />
 
