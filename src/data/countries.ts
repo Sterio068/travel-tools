@@ -10,9 +10,10 @@ export const COUNTRIES: CountryInfo[] = [
     frequencyNote: "東日本（東京、北海道、東北）50Hz，西日本（大阪、京都、名古屋、九州、沖繩）60Hz，大致以靜岡縣富士川與新潟縣糸魚川為界。",
     visaRequired: false, visaFreeDays: 90,
     tippingCulture: "none",
-    drinkingAge: 20, emergencyNumber: "110", drivingSide: "left",
+    drinkingAge: 20, emergencyNumber: "警察 110／消防・救護 119", drivingSide: "left",
     languages: ["日語"], flightHours: 3, bestMonths: [3, 4, 10, 11],
-    entryRequirements: "需填寫 Visit Japan Web",
+    visaLabel: "免簽 90 天",
+    entryRequirements: "免簽每次最多 90 天，限護照載有身分證統一編號者，原則上為觀光等短期目的；不可從事有報酬工作。",
     taxRefund: { available: true, minPurchase: 5000, minPurchaseBasis: "未稅", refundPercent: 10, notes: "2026/11/1 起已改為先付含稅價、出境退款：同一店家同日滿 ¥5,000（未稅），購買日起 90 天內出境，託運前在機場終端機刷護照。食品飲料稅率 8%，實拿金額依店家手續費而定。" },
   },
   {
@@ -22,10 +23,11 @@ export const COUNTRIES: CountryInfo[] = [
     plugType: ["C", "F"], voltage: 220, frequency: 60,
     visaRequired: false, visaFreeDays: 90,
     tippingCulture: "none",
-    drinkingAge: 19, emergencyNumber: "112", drivingSide: "right",
+    drinkingAge: 19, emergencyNumber: "警察 112／消防・救護 119", drivingSide: "right",
     languages: ["韓語"], flightHours: 2.5, bestMonths: [4, 5, 9, 10],
-    entryRequirements: "K-ETA 已取消（2024 起免簽直接入境）",
-    taxRefund: { available: true, minPurchase: 15000, refundPercent: 10, notes: "單筆消費滿 ₩15,000，市區或機場退稅" },
+    visaLabel: "免簽 90 天",
+    entryRequirements: "免簽 90 天。韓國 K-ETA 暫時免申請措施已公告延長至 2027-12-31，是否屬免申請對象以 K-ETA 官網依國籍顯示為準。",
+    taxRefund: { available: true, minPurchase: 15000, refundPercent: 10, notes: "購買金額 ₩15,000 以上，商品須於購買後 3 個月內帶出韓國；即時退稅（店內直接扣稅）單筆未滿 ₩1,000,000、整趟合計 ₩5,000,000 以內。" },
   },
   {
     code: "TH", flag: "🇹🇭", nameZh: "泰國", nameEn: "Thailand",
@@ -34,21 +36,23 @@ export const COUNTRIES: CountryInfo[] = [
     plugType: ["A", "B", "C"], voltage: 220, frequency: 50,
     visaRequired: false, visaFreeDays: 30,
     tippingCulture: "optional", tippingPercent: 10,
-    drinkingAge: 20, emergencyNumber: "191", drivingSide: "left",
+    drinkingAge: 20, emergencyNumber: "警察 191／救護 1669／觀光警察 1155", drivingSide: "left",
     languages: ["泰語"], flightHours: 3.5, bestMonths: [11, 12, 1, 2],
-    entryRequirements: "免簽 30 天，需準備回程機票",
-    taxRefund: { available: true, minPurchase: 2000, refundPercent: 7, notes: "VAT Refund for Tourists，單店單日滿 ฿2,000" },
+    visaLabel: "免簽 30 天",
+    entryRequirements: "免簽 30 天；入境前須在泰國移民局官方網站免費填寫數位入境卡 TDAC。",
+    taxRefund: { available: true, minPurchase: 2000, refundPercent: 7, notes: "在標示 VAT REFUND FOR TOURISTS 的商店，同一店家同日消費滿 ฿2,000（含稅），購買日起 60 天內從國際機場出境，託運前先給海關查驗。" },
   },
   {
     code: "VN", flag: "🇻🇳", nameZh: "越南", nameEn: "Vietnam",
     currency: "VND", currencyName: "越南盾", currencySymbol: "₫",
     timezone: "Asia/Ho_Chi_Minh", utcOffset: 7, timeDiffFromTW: -1,
     plugType: ["A", "B", "C"], voltage: 220, frequency: 50,
-    visaRequired: false, visaFreeDays: 45,
+    visaRequired: true,
     tippingCulture: "optional", tippingPercent: 10,
-    drinkingAge: 18, emergencyNumber: "113", drivingSide: "right",
+    drinkingAge: 18, emergencyNumber: "警察 113／消防 114／救護 115", drivingSide: "right",
     languages: ["越南語"], flightHours: 3, bestMonths: [2, 3, 4, 10, 11],
-    entryRequirements: "免簽 45 天",
+    visaLabel: "需電子簽證",
+    entryRequirements: "台灣護照需事先申請越南電子簽證，最長停留 90 天；單次入境 US$25、多次入境 US$50，約需 3 至 7 個工作天。",
     taxRefund: { available: true, minPurchase: 2000000, refundPercent: 10, notes: "單筆滿 2,000,000₫，需在指定店家消費" },
   },
   {
@@ -58,10 +62,11 @@ export const COUNTRIES: CountryInfo[] = [
     plugType: ["G"], voltage: 230, frequency: 50,
     visaRequired: false, visaFreeDays: 30,
     tippingCulture: "none",
-    drinkingAge: 18, emergencyNumber: "999", drivingSide: "left",
+    drinkingAge: 18, emergencyNumber: "警察 999／消防・救護 995", drivingSide: "left",
     languages: ["英語", "華語", "馬來語", "坦米爾語"], flightHours: 4.5, bestMonths: [2, 3, 4, 5],
-    entryRequirements: "需填 SG Arrival Card（電子入境卡）",
-    taxRefund: { available: true, minPurchase: 100, refundPercent: 9, notes: "單店單筆滿 S$100，eTRS 電子退稅" },
+    visaLabel: "免簽 30 天",
+    entryRequirements: "免簽 30 天（超過 30 天須入境後申請延期）；SG Arrival Card 只在 ICA 官方網站或 MyICA App 免費填寫。",
+    taxRefund: { available: true, minPurchase: 100, refundPercent: 9, notes: "同一商店（同一 GST 登記號碼）同日最多 3 張收據合計滿 S$100（含 GST），須從樟宜或實里達機場搭機離境，以 eTRS 機台申請。" },
   },
   {
     code: "HK", flag: "🇭🇰", nameZh: "香港", nameEn: "Hong Kong",
@@ -70,9 +75,10 @@ export const COUNTRIES: CountryInfo[] = [
     plugType: ["G"], voltage: 220, frequency: 50,
     visaRequired: false, visaFreeDays: 30,
     tippingCulture: "optional", tippingPercent: 10,
-    drinkingAge: 18, emergencyNumber: "999", drivingSide: "left",
+    drinkingAge: 18, emergencyNumber: "999（警察、消防、救護）", drivingSide: "left",
     languages: ["廣東話", "英語"], flightHours: 1.5, bestMonths: [10, 11, 12, 3],
-    entryRequirements: "免簽 30 天",
+    visaLabel: "網上預辦入境登記",
+    entryRequirements: "符合資格的台灣居民可免費辦理「網上預辦入境登記」，有效期 2 個月、可入境 2 次、每次最多停留 30 天；回台證件效期需 6 個月以上。",
     taxRefund: { available: false, notes: "香港為免稅港，無退稅制度" },
   },
   {
@@ -80,11 +86,12 @@ export const COUNTRIES: CountryInfo[] = [
     currency: "PHP", currencyName: "菲律賓披索", currencySymbol: "₱",
     timezone: "Asia/Manila", utcOffset: 8, timeDiffFromTW: 0,
     plugType: ["A", "B", "C"], voltage: 220, frequency: 60,
-    visaRequired: false, visaFreeDays: 30,
+    visaRequired: false, visaFreeDays: 14,
     tippingCulture: "optional", tippingPercent: 10,
     drinkingAge: 18, emergencyNumber: "117", drivingSide: "right",
     languages: ["菲律賓語", "英語"], flightHours: 2.5, bestMonths: [1, 2, 3, 4],
-    entryRequirements: "免簽 30 天，需填 eTravel 電子表格",
+    visaLabel: "免簽 14 天",
+    entryRequirements: "免簽 14 天（措施至 2027-06-30）；需停留較久可申請電子簽證 ETA，停留 30 天。",
     taxRefund: { available: false },
   },
   {
@@ -96,7 +103,8 @@ export const COUNTRIES: CountryInfo[] = [
     tippingCulture: "none",
     drinkingAge: 21, emergencyNumber: "999", drivingSide: "left",
     languages: ["馬來語", "英語", "華語"], flightHours: 4.5, bestMonths: [3, 4, 5, 9, 10],
-    entryRequirements: "免簽 30 天，需填 MDAC 入境卡",
+    visaLabel: "免簽 30 天",
+    entryRequirements: "免簽 30 天。",
     taxRefund: { available: true, minPurchase: 300, refundPercent: 6, notes: "Tourism Tax Refund，需在認證商家消費" },
   },
   {
@@ -104,11 +112,12 @@ export const COUNTRIES: CountryInfo[] = [
     currency: "USD", currencyName: "美元", currencySymbol: "$",
     timezone: "America/New_York", utcOffset: -5, timeDiffFromTW: -13,
     plugType: ["A", "B"], voltage: 120, frequency: 60,
-    visaRequired: true,
+    visaRequired: false, visaFreeDays: 90,
     tippingCulture: "expected", tippingPercent: 20,
     drinkingAge: 21, emergencyNumber: "911", drivingSide: "right",
     languages: ["英語"], flightHours: 14, bestMonths: [4, 5, 9, 10],
-    entryRequirements: "需 B1/B2 簽證或 ESTA（若有美簽）",
+    visaLabel: "免簽 90 天（需 ESTA）",
+    entryRequirements: "免簽 90 天（自入境當天起算），出發前須先上網取得 ESTA 旅行授權。",
     taxRefund: { available: false, notes: "美國無全國統一退稅制度" },
   },
   {
@@ -120,7 +129,8 @@ export const COUNTRIES: CountryInfo[] = [
     tippingCulture: "optional", tippingPercent: 10,
     drinkingAge: 18, emergencyNumber: "999", drivingSide: "left",
     languages: ["英語"], flightHours: 14, bestMonths: [5, 6, 7, 8, 9],
-    entryRequirements: "免簽 180 天，需填 UK ETA",
+    visaLabel: "免簽 6 個月（需 ETA）",
+    entryRequirements: "12 個月內停留不超過 6 個月；2025-01-08 起須事先上網申請英國 ETA 電子旅行憑證。",
     taxRefund: { available: false, notes: "英國已於 2021 年取消 VAT Refund" },
   },
   {
@@ -132,7 +142,8 @@ export const COUNTRIES: CountryInfo[] = [
     tippingCulture: "optional", tippingPercent: 10,
     drinkingAge: 18, emergencyNumber: "112", drivingSide: "right",
     languages: ["法語"], flightHours: 14, bestMonths: [5, 6, 9, 10],
-    entryRequirements: "申根免簽 90 天，2025 起需 ETIAS",
+    visaLabel: "申根免簽 90 天",
+    entryRequirements: "申根區每 180 天內合計最多停留 90 天。ETIAS 目前尚未啟用、也不受理申請。",
     taxRefund: { available: true, minPurchase: 100, refundPercent: 12, notes: "Global Blue/Planet Tax Free，單店同日滿 €100" },
   },
   {
@@ -144,7 +155,8 @@ export const COUNTRIES: CountryInfo[] = [
     tippingCulture: "optional", tippingPercent: 10,
     drinkingAge: 18, emergencyNumber: "112", drivingSide: "right",
     languages: ["義大利語"], flightHours: 14, bestMonths: [4, 5, 9, 10],
-    entryRequirements: "申根免簽 90 天",
+    visaLabel: "申根免簽 90 天",
+    entryRequirements: "申根區每 180 天內合計最多停留 90 天。ETIAS 目前尚未啟用、也不受理申請。",
     taxRefund: { available: true, minPurchase: 70, refundPercent: 11, notes: "單店同日消費滿 €70（含稅）" },
   },
   {
@@ -156,7 +168,8 @@ export const COUNTRIES: CountryInfo[] = [
     tippingCulture: "optional", tippingPercent: 10,
     drinkingAge: 16, emergencyNumber: "112", drivingSide: "right",
     languages: ["德語"], flightHours: 13, bestMonths: [5, 6, 7, 8, 9],
-    entryRequirements: "申根免簽 90 天",
+    visaLabel: "申根免簽 90 天",
+    entryRequirements: "申根區每 180 天內合計最多停留 90 天。ETIAS 目前尚未啟用、也不受理申請。",
     taxRefund: { available: true, minPurchase: 50, refundPercent: 14, notes: "Global Blue/Planet，單筆消費滿 €50（含稅）" },
   },
   {
@@ -168,7 +181,8 @@ export const COUNTRIES: CountryInfo[] = [
     tippingCulture: "optional", tippingPercent: 10,
     drinkingAge: 18, emergencyNumber: "000", drivingSide: "left",
     languages: ["英語"], flightHours: 9, bestMonths: [10, 11, 12, 1, 2, 3],
-    entryRequirements: "需 ETA 電子簽證",
+    visaLabel: "需電子簽證",
+    entryRequirements: "需電子簽證：效期 1 年，單次停留不得超過 3 個月。",
     taxRefund: { available: true, minPurchase: 300, refundPercent: 10, notes: "TRS 退稅，離境前 60 天內單店消費滿 A$300" },
   },
   {
@@ -180,7 +194,8 @@ export const COUNTRIES: CountryInfo[] = [
     tippingCulture: "none",
     drinkingAge: 18, emergencyNumber: "111", drivingSide: "left",
     languages: ["英語", "毛利語"], flightHours: 11, bestMonths: [10, 11, 12, 1, 2, 3],
-    entryRequirements: "需 NZeTA 電子旅行授權",
+    visaLabel: "免簽 90 天（需 NZeTA）",
+    entryRequirements: "免簽 90 天，出發前須線上付費申請 NZeTA 電子旅行授權。",
     taxRefund: { available: false, notes: "紐西蘭無退稅制度" },
   },
   {
@@ -188,11 +203,12 @@ export const COUNTRIES: CountryInfo[] = [
     currency: "CAD", currencyName: "加幣", currencySymbol: "C$",
     timezone: "America/Toronto", utcOffset: -5, timeDiffFromTW: -13,
     plugType: ["A", "B"], voltage: 120, frequency: 60,
-    visaRequired: true,
+    visaRequired: false, visaFreeDays: 180,
     tippingCulture: "expected", tippingPercent: 18,
     drinkingAge: 19, emergencyNumber: "911", drivingSide: "right",
     languages: ["英語", "法語"], flightHours: 14, bestMonths: [6, 7, 8, 9],
-    entryRequirements: "需簽證或 eTA（若持有效美簽）",
+    visaLabel: "免簽 180 天（需 eTA）",
+    entryRequirements: "免簽 180 天，搭機前往須事先上網申請 eTA 電子旅行證。",
     taxRefund: { available: false, notes: "加拿大已取消外國旅客 GST/HST 退稅" },
   },
   {
@@ -200,11 +216,12 @@ export const COUNTRIES: CountryInfo[] = [
     currency: "IDR", currencyName: "印尼盾", currencySymbol: "Rp",
     timezone: "Asia/Jakarta", utcOffset: 7, timeDiffFromTW: -1,
     plugType: ["C", "F"], voltage: 230, frequency: 50,
-    visaRequired: false, visaFreeDays: 30,
+    visaRequired: true,
     tippingCulture: "optional", tippingPercent: 10,
     drinkingAge: 21, emergencyNumber: "112", drivingSide: "left",
     languages: ["印尼語"], flightHours: 5, bestMonths: [4, 5, 6, 9, 10],
-    entryRequirements: "落地簽 30 天（VOA），費用 500,000 IDR",
+    visaLabel: "落地簽 30 天",
+    entryRequirements: "落地簽證停留 30 天，也可事先申請電子落地簽 eVOA。",
     taxRefund: { available: false },
   },
   {
@@ -216,7 +233,8 @@ export const COUNTRIES: CountryInfo[] = [
     tippingCulture: "optional",
     drinkingAge: 18, emergencyNumber: "199", drivingSide: "right",
     languages: ["緬甸語"], flightHours: 4, bestMonths: [11, 12, 1, 2],
-    entryRequirements: "需 eVisa 電子簽證",
+    visaLabel: "需電子簽證",
+    entryRequirements: "需事先申請電子簽證，護照效期須 6 個月以上。",
     taxRefund: { available: false },
   },
   {
@@ -228,7 +246,8 @@ export const COUNTRIES: CountryInfo[] = [
     tippingCulture: "optional", tippingPercent: 10,
     drinkingAge: 18, emergencyNumber: "117", drivingSide: "right",
     languages: ["高棉語"], flightHours: 3.5, bestMonths: [11, 12, 1, 2, 3],
-    entryRequirements: "需 eVisa 或落地簽（$30 USD）",
+    visaLabel: "落地簽／電子簽 30 天",
+    entryRequirements: "可辦落地簽證或電子簽證，停留 30 天。",
     taxRefund: { available: false },
   },
   {
@@ -240,13 +259,21 @@ export const COUNTRIES: CountryInfo[] = [
     tippingCulture: "optional", tippingPercent: 10,
     drinkingAge: 18, emergencyNumber: "999", drivingSide: "left",
     languages: ["廣東話", "葡萄牙語"], flightHours: 1.5, bestMonths: [10, 11, 12, 3],
-    entryRequirements: "免簽 30 天",
+    visaLabel: "免簽 30 天",
+    entryRequirements: "免簽 30 天；相關規定可參考陸委會網站。",
     taxRefund: { available: false, notes: "澳門無退稅制度" },
   },
 ];
 
 export function getCountryByCode(code: string): CountryInfo | undefined {
   return COUNTRIES.find((c) => c.code === code);
+}
+
+/** 卡片與列表用的簡短簽證標籤（2026-12-12 依外交部領事事務局 2026-12-11 版清單查核） */
+export function getVisaLabel(country: CountryInfo): string {
+  if (country.visaLabel) return country.visaLabel;
+  if (country.visaRequired) return "需簽證";
+  return country.visaFreeDays ? `免簽 ${country.visaFreeDays} 天` : "免簽";
 }
 
 export function getCountryCodes(): string[] {

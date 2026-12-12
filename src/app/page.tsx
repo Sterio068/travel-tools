@@ -2,7 +2,7 @@ import Link from "next/link";
 import { TopicClusterSection } from "@/components/seo/TopicClusterSection";
 import { ToolListItem } from "@/components/tools/ToolListItem";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { COUNTRIES } from "@/data/countries";
+import { COUNTRIES, getVisaLabel } from "@/data/countries";
 import {
   FEATURED_HOME_HREFS,
   QUICK_TASKS,
@@ -177,7 +177,7 @@ export default function HomePage() {
                 {country.nameZh}
               </h3>
               <p className="mt-1 text-xs text-slate-500">
-                {country.visaRequired ? "需簽證" : `免簽 ${country.visaFreeDays} 天`} · {country.currency}
+                {getVisaLabel(country)} · {country.currency}
               </p>
             </Link>
           ))}
