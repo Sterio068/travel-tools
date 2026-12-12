@@ -30,6 +30,8 @@ export interface CountryInfo {
   taxRefund: {
     available: boolean;
     minPurchase?: number;
+    /** 門檻的計算基準，例如「未稅」或「含稅」 */
+    minPurchaseBasis?: string;
     refundPercent?: number;
     notes?: string;
   };

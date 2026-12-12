@@ -25,4 +25,9 @@ describe("calculateTaxRefund", () => {
     expect(r.meetsMinimum).toBe(false);
     expect(r.netRefund).toBe(0);
   });
+
+  it("marks Japan's minimum as tax-exclusive", () => {
+    expect(calculateTaxRefund("JP", 5000)!.minPurchaseBasis).toBe("未稅");
+    expect(calculateTaxRefund("KR", 15000)!.minPurchaseBasis).toBe("");
+  });
 });
