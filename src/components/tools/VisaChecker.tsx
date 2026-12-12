@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { COUNTRIES } from "@/data/countries";
+import { COUNTRIES, getVisaLabel } from "@/data/countries";
 
 type FilterType = "all" | "visa-free" | "visa-required";
 
@@ -128,12 +128,8 @@ export default function VisaChecker() {
               </span>
             )}
 
-            {/* 免簽天數 */}
-            {!country.visaRequired && country.visaFreeDays && (
-              <p className="text-xs text-gray-500">
-                {country.visaFreeDays} 天
-              </p>
-            )}
+            {/* 簽證類型與天數 */}
+            <p className="text-xs text-gray-500">{getVisaLabel(country)}</p>
 
             {/* 入境條件 */}
             {country.entryRequirements && (

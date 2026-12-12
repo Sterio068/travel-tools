@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { ARTICLES } from "@/lib/articles";
 import { TOOLS } from "@/data/constants";
 import { COUNTRIES } from "@/data/countries";
+import { COUNTRY_GUIDES } from "@/data/country-guides";
 import { TOOL_PAGE_CONTENT } from "@/data/tool-page-content";
 import { TOPIC_CLUSTERS } from "@/data/topic-clusters";
 import { SITE_URL } from "@/lib/env";
@@ -35,9 +36,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     }));
 
-  const countryPages: MetadataRoute.Sitemap = COUNTRIES.map((c) => ({
+  // 只收錄已完成逐項查核的國家頁；其餘國家頁為 noindex
+  const countryPages: MetadataRoute.Sitemap = COUNTRIES.filter((c) => COUNTRY_GUIDES[c.code]).map((c) => ({
     url: `${SITE_URL}/countries/${c.code.toLowerCase()}`,
-    lastModified: SITE_LASTMOD,
+    lastModified: COUNTRY_GUIDES[c.code].checkedAt,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));

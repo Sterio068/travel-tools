@@ -89,11 +89,12 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "taiwan-passport-visa-free",
     title: "台灣護照免簽國家完整清單 2026",
-    description: "台灣護照可以免簽或落地簽前往的國家完整清單，含停留天數與注意事項。",
+    description: "依外交部 2026-12-11 更新清單整理：免簽 108、落地簽 31、電子簽證 49 個國家／地區，熱門目的地停留天數、ESTA／ETA／TDAC 等出發前手續與常見誤會。",
     category: "visa",
     keywords: ["免簽國家", "台灣護照", "免簽", "落地簽"],
     publishedAt: "2026-04-08",
-    readingMinutes: 8,
+    updatedAt: "2026-12-12",
+    readingMinutes: 9,
   },
   {
     slug: "travel-insurance-guide",
@@ -117,10 +118,11 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "korea-entry-requirements",
     title: "韓國入境規定 2026：K-ETA 還需要嗎？",
-    description: "台灣人入境韓國的最新規定，K-ETA 取消後的入境流程完整說明。",
+    description: "台灣護照免簽韓國 90 天；K-ETA 暫時免申請延長到 2027-12-31。整理自費申請 K-ETA 的好處、₩15,000 起退稅與即時退稅上限、112／119／1330 緊急電話。",
     category: "visa",
     keywords: ["韓國入境", "K-ETA", "韓國簽證", "韓國免簽"],
     publishedAt: "2026-04-08",
+    updatedAt: "2026-12-12",
     readingMinutes: 6,
     country: "KR",
   },
@@ -131,6 +133,7 @@ export const ARTICLES: ArticleMeta[] = [
     category: "tips",
     keywords: ["各國插頭", "轉接頭", "電壓", "充電"],
     publishedAt: "2026-04-08",
+    updatedAt: "2026-12-12",
     readingMinutes: 6,
   },
   {
@@ -258,10 +261,11 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "schengen-entry-requirements",
     title: "歐洲申根區入境規定 2026：簽證、ETIAS、海關注意事項",
-    description: "台灣護照持有人進入申根區的完整指南，含免簽 90 天規則、ETIAS 申請、必備文件與入境流程。",
+    description: "台灣護照進入申根區：180 天內合計 90 天的計算方式、29 個申根國家、ETIAS 目前尚未啟用的官方說明、入境必備文件與流程。",
     category: "visa",
     keywords: ["申根區", "歐洲入境", "申根簽證", "ETIAS", "歐洲旅行", "免簽"],
     publishedAt: "2026-07-03",
+    updatedAt: "2026-12-12",
     readingMinutes: 9,
   },
   {

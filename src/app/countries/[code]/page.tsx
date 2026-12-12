@@ -3,22 +3,21 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { AdBanner } from "@/components/ads/AdBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { COUNTRIES, getCountryCodes } from "@/data/countries";
-import { AIRLINES } from "@/data/airlines";
-import { STATIC_EXCHANGE_RATES, STATIC_EXCHANGE_RATES_DATE } from "@/data/constants";
+import { COUNTRIES, getCountryCodes, getVisaLabel } from "@/data/countries";
+import { getCountryGuide, type CountryGuide } from "@/data/country-guides";
 import { ARTICLES } from "@/lib/articles";
 import { buildPageMetadata, type FaqItem } from "@/lib/seo";
-import { formatMoney, formatRate } from "@/lib/format";
+import { formatMoney } from "@/lib/format";
 import { FaqSection } from "@/components/seo/FaqSection";
 import type { CountryInfo } from "@/types";
 
-function buildCountryFaqs(country: CountryInfo, rate: number | undefined): FaqItem[] {
+function buildCountryFaqs(country: CountryInfo): FaqItem[] {
   const faqs: FaqItem[] = [];
   faqs.push({
     question: `台灣人去${country.nameZh}需要簽證嗎？`,
     answer: country.visaRequired
-      ? `需要。台灣護照前往${country.nameZh}需事先辦理簽證。${country.entryRequirements}`
-      : `不需要。台灣護照可免簽進入${country.nameZh}${country.visaFreeDays ? `，停留最多 ${country.visaFreeDays} 天` : ""}。${country.entryRequirements}`,
+      ? `需要。台灣護照前往${country.nameZh}需事先辦理簽證或電子簽證（${getVisaLabel(country)}）。${country.entryRequirements}`
+      : `不需要傳統簽證（${getVisaLabel(country)}）。${country.entryRequirements}`,
   });
   faqs.push({
     question: `${country.nameZh}跟台灣差幾個小時？`,
@@ -29,12 +28,6 @@ function buildCountryFaqs(country: CountryInfo, rate: number | undefined): FaqIt
           ? `${country.nameZh}比台灣慢 ${Math.abs(country.timeDiffFromTW)} 小時。例如台灣中午 12:00，${country.nameZh}是 ${12 + country.timeDiffFromTW}:00。`
           : `${country.nameZh}與台灣同時區，沒有時差。`,
   });
-  if (rate) {
-    faqs.push({
-      question: `1 ${country.currency} 等於多少台幣？`,
-      answer: `以本站 ${STATIC_EXCHANGE_RATES_DATE} 校正的參考匯率計算，1 ${country.currency} 約等於 ${formatRate(rate)} 台幣。即時匯率請用匯率換算工具查詢，實際兌換金額會依銀行、換匯管道而異。`,
-    });
-  }
   faqs.push({
     question: `${country.nameZh}插頭和台灣一樣嗎？`,
     answer: `${country.nameZh}使用 Type ${country.plugType.join("/")} 插頭，電壓 ${country.voltage}V、${country.frequencyLabel ?? `${country.frequency}Hz`}。${country.frequencyNote ? `${country.frequencyNote}` : ""}${
@@ -64,10 +57,6 @@ function buildCountryFaqs(country: CountryInfo, rate: number | undefined): FaqIt
     question: `從台灣飛${country.nameZh}要多久？`,
     answer: `台灣桃園機場直飛${country.nameZh}約 ${country.flightHours} 小時。加上機場往返、出入境，實際門到門時間要再加 3-5 小時。`,
   });
-  faqs.push({
-    question: `${country.nameZh}最佳旅遊季節是什麼時候？`,
-    answer: `建議在 ${country.bestMonths.map((m) => `${m}月`).join("、")} 前往${country.nameZh}，這幾個月氣候最舒適、適合觀光。`,
-  });
   return faqs;
 }
 
@@ -83,6 +72,68 @@ function InfoRow({ label, value, icon }: { label: string; value: string; icon: s
   );
 }
 
+function GuideList({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-2 text-brand-800 leading-7 list-disc pl-5">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+function CountryGuideSection({ country, guide }: { country: CountryInfo; guide: CountryGuide }) {
+  const blocks: Array<{ id: string; title: string; items: string[] }> = [
+    { id: "entry", title: `台灣護照入境${country.nameZh}`, items: guide.entry },
+    { id: "tax", title: "退稅規則", items: guide.taxFree },
+    { id: "power", title: "電壓與插頭", items: guide.power ?? [] },
+    { id: "emergency", title: "緊急電話與急難協助", items: guide.emergency },
+  ];
+  return (
+    <section
+      aria-labelledby="country-guide-title"
+      className="mb-6 rounded-[8px] border border-brand-100 bg-[var(--color-surface-card)] p-6 md:p-8"
+    >
+      <h2 id="country-guide-title" className="text-xl font-bold text-brand-900">
+        台灣旅客行前重點
+      </h2>
+      <p className="mt-1 text-sm text-slate-500">
+        維護：SterioCheng · 查核 {guide.checkedAt} · 每一條都對照下方官方來源整理
+      </p>
+      <div className="mt-5 space-y-6">
+        {blocks
+          .filter((block) => block.items.length > 0)
+          .map((block) => (
+            <div key={block.id}>
+              <h3 className="mb-2 text-lg font-bold text-brand-900">{block.title}</h3>
+              <GuideList items={block.items} />
+            </div>
+          ))}
+      </div>
+      <div className="mt-6 border-t border-brand-100 pt-4">
+        <h3 className="text-sm font-bold text-brand-900">資料來源（{guide.checkedAt} 查核）</h3>
+        <ul className="mt-2 space-y-1 text-sm">
+          {guide.sources.map((source) => (
+            <li key={source.href}>
+              <a
+                href={source.href}
+                target="_blank"
+                rel="noreferrer"
+                className="text-brand-600 underline underline-offset-2 hover:text-brand-800"
+              >
+                {source.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-xs leading-6 text-slate-500">
+          入境、退稅與緊急聯絡規定可能隨時調整，出發前請再以上列官方頁面確認。下方「基本資料」中的小費、飲酒年齡與最佳月份等欄位為一般參考，未列入本次查核。
+        </p>
+      </div>
+    </section>
+  );
+}
+
 export function generateStaticParams() {
   return getCountryCodes().map((code) => ({ code: code.toLowerCase() }));
 }
@@ -91,12 +142,19 @@ export async function generateMetadata({ params }: { params: Promise<{ code: str
   const { code } = await params;
   const country = COUNTRIES.find((c) => c.code === code.toUpperCase());
   if (!country) return {};
-  return buildPageMetadata({
-    title: `${country.flag} ${country.nameZh}旅遊速查 — 簽證、匯率、時差、插頭一頁看完`,
-    description: `${country.nameZh}旅遊必看：簽證規定、${country.currencyName}匯率、時差、插頭電壓、退稅規定等實用資訊。`,
-    keywords: [`${country.nameZh}旅遊`, `${country.nameZh}簽證`, `${country.currencyName}匯率`, `${country.nameZh}自由行`],
+  const guide = getCountryGuide(country.code);
+  const metadata = buildPageMetadata({
+    title: guide
+      ? `${country.nameZh}入境、退稅與緊急電話：台灣旅客行前重點（${guide.checkedAt} 查核）`
+      : `${country.nameZh}旅遊基本資料`,
+    description:
+      guide?.metaDescription ??
+      `${country.nameZh}的簽證類型、時差、插頭與貨幣等基本資料，簽證欄位依外交部領事事務局清單更新。`,
+    keywords: [`${country.nameZh}旅遊`, `${country.nameZh}簽證`, `${country.nameZh}入境`, `${country.nameZh}退稅`],
     path: `/countries/${code.toLowerCase()}`,
   });
+  // 尚未逐項查核的國家頁：保留給使用者瀏覽，但不提供搜尋引擎索引
+  return guide ? metadata : { ...metadata, robots: { index: false, follow: true } };
 }
 
 export default async function CountryPage({ params }: { params: Promise<{ code: string }> }) {
@@ -104,13 +162,7 @@ export default async function CountryPage({ params }: { params: Promise<{ code: 
   const country = COUNTRIES.find((c) => c.code === code.toUpperCase());
   if (!country) notFound();
 
-  const rate = STATIC_EXCHANGE_RATES[country.currency];
-  const relatedAirlines = AIRLINES.filter((a) => {
-    if (country.code === "JP") return ["CI", "BR", "JX", "JL", "NH", "IT", "MM"].includes(a.code);
-    if (country.code === "KR") return ["CI", "BR", "JX", "KE", "OZ", "IT", "7C"].includes(a.code);
-    if (country.code === "TH") return ["CI", "BR", "IT", "TR", "AK", "VJ"].includes(a.code);
-    return a.type === "full-service";
-  }).slice(0, 6);
+  const guide = getCountryGuide(country.code);
 
   const schema = {
     "@context": "https://schema.org",
@@ -122,8 +174,10 @@ export default async function CountryPage({ params }: { params: Promise<{ code: 
     },
   };
 
-  const faqs = buildCountryFaqs(country, rate);
-  const countryArticles = ARTICLES.filter((a) => a.country === country.code);
+  const faqs = buildCountryFaqs(country);
+  const countryArticles = ARTICLES.filter(
+    (a) => a.country === country.code || guide?.relatedArticles.includes(a.slug),
+  );
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -138,18 +192,33 @@ export default async function CountryPage({ params }: { params: Promise<{ code: 
       <div className="text-center mb-8">
         <span className="text-6xl block mb-3">{country.flag}</span>
         <h1 className="text-3xl md:text-4xl font-extrabold text-brand-900">
-          {country.nameZh}旅遊速查
+          {guide ? `${country.nameZh}行前重點` : `${country.nameZh}旅遊基本資料`}
         </h1>
         <p className="text-brand-700 mt-2">{country.nameEn} · 從台灣直飛約 {country.flightHours} 小時</p>
+        {guide && (
+          <p className="mx-auto mt-4 max-w-2xl text-left text-brand-800 leading-7">{guide.summary}</p>
+        )}
       </div>
+
+      {guide ? (
+        <CountryGuideSection country={country} guide={guide} />
+      ) : (
+        <div className="mb-6 rounded-[8px] border border-gold-100 bg-gold-50 p-5 text-sm leading-7 text-brand-800">
+          <p>
+            這一頁的簽證欄位已依外交部領事事務局 2026-12-11 更新的清單修正，但退稅、緊急電話、小費等其他欄位尚未逐項重新查核，
+            所以目前只當作基本資料參考，不提供搜尋引擎索引。出發前請以
+            <a href="https://www.boca.gov.tw/" target="_blank" rel="noreferrer" className="font-semibold text-brand-600 underline underline-offset-2">外交部領事事務局</a>
+            與目的地政府公告為準。
+          </p>
+        </div>
+      )}
 
       {/* 速查卡 */}
       <div className="mb-6 rounded-[8px] border border-brand-100 bg-[var(--color-surface-card)] p-6 md:p-8">
         <h2 className="text-xl font-bold text-brand-900 mb-4">基本資訊</h2>
         <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
-          <InfoRow icon="🛂" label="簽證" value={country.visaRequired ? "需辦簽證" : `免簽 ${country.visaFreeDays || ""} 天`} />
+          <InfoRow icon="🛂" label="簽證" value={getVisaLabel(country)} />
           <InfoRow icon="💱" label="貨幣" value={`${country.currencyName} (${country.currency}) ${country.currencySymbol}`} />
-          <InfoRow icon="💰" label="匯率" value={rate ? `1 ${country.currency} ≈ NT$ ${formatRate(rate)}（${STATIC_EXCHANGE_RATES_DATE} 參考值）` : "請查詢最新匯率"} />
           <InfoRow icon="🕐" label="時差" value={country.timeDiffFromTW > 0 ? `比台灣快 ${country.timeDiffFromTW} 小時` : country.timeDiffFromTW < 0 ? `比台灣慢 ${Math.abs(country.timeDiffFromTW)} 小時` : "與台灣相同"} />
           <InfoRow icon="🔌" label="插頭" value={`Type ${country.plugType.join(", ")} · ${country.voltage}V ${country.frequencyLabel ?? `${country.frequency}Hz`}`} />
           <InfoRow icon="🗣️" label="語言" value={country.languages.join(", ")} />
@@ -157,12 +226,12 @@ export default async function CountryPage({ params }: { params: Promise<{ code: 
           <InfoRow icon="🚗" label="駕駛方向" value={country.drivingSide === "left" ? "靠左行駛" : "靠右行駛"} />
           <InfoRow icon="💵" label="小費" value={country.tippingCulture === "none" ? "不需要小費" : country.tippingCulture === "optional" ? `可給可不給（約 ${country.tippingPercent || 10}%）` : `需要小費（約 ${country.tippingPercent || 15}%）`} />
           <InfoRow icon="📞" label="緊急電話" value={country.emergencyNumber} />
-          <InfoRow icon="📋" label="入境需求" value={country.entryRequirements} />
-          <InfoRow icon="📅" label="最佳旅遊月份" value={country.bestMonths.map((m) => `${m}月`).join(", ")} />
+          {!guide && <InfoRow icon="📋" label="入境需求" value={country.entryRequirements} />}
         </dl>
       </div>
 
-      {/* 退稅資訊 */}
+      {/* 退稅資訊（未查核國家沿用舊資料） */}
+      {!guide && (
       <div className="mb-6 rounded-[8px] border border-brand-100 bg-[var(--color-surface-card)] p-6 md:p-8">
         <h2 className="text-xl font-bold text-brand-900 mb-4">🧾 退稅資訊</h2>
         {country.taxRefund.available ? (
@@ -184,49 +253,9 @@ export default async function CountryPage({ params }: { params: Promise<{ code: 
           <p className="text-slate-500">{country.taxRefund.notes || "此國家無退稅制度"}</p>
         )}
       </div>
-
-      <AdBanner slot="country-mid" />
-
-      {/* 相關航空行李規定 */}
-      {relatedAirlines.length > 0 && (
-        <div className="mb-6 rounded-[8px] border border-brand-100 bg-[var(--color-surface-card)] p-6 md:p-8">
-          <h2 className="text-xl font-bold text-brand-900 mb-4">🧳 飛{country.nameZh}的航空行李規定</h2>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-brand-200">
-                  <th className="text-left py-2 px-3 font-semibold text-brand-900">航空</th>
-                  <th className="text-left py-2 px-3 font-semibold text-brand-900">類型</th>
-                  <th className="text-left py-2 px-3 font-semibold text-brand-900">手提</th>
-                  <th className="text-left py-2 px-3 font-semibold text-brand-900">經濟艙託運</th>
-                </tr>
-              </thead>
-              <tbody>
-                {relatedAirlines.map((a) => {
-                  const eco = a.checkedBag.economy;
-                  return (
-                    <tr key={a.code} className="border-b border-brand-100">
-                      <td className="py-2 px-3 font-medium text-brand-900">{a.nameZh}</td>
-                      <td className="py-2 px-3">
-                        <span className={`px-2 py-0.5 rounded-full text-xs ${a.type === "full-service" ? "bg-brand-100 text-brand-700" : "bg-accent-100 text-accent-700"}`}>
-                          {a.type === "full-service" ? "傳統" : "廉航"}
-                        </span>
-                      </td>
-                      <td className="py-2 px-3 text-slate-700">{a.cabinBag.weightKg}kg</td>
-                      <td className="py-2 px-3 text-slate-700">
-                        {eco && eco.pieces > 0
-                          ? `${eco.pieces}件×${eco.weightKgPerPiece}kg`
-                          : "需加購"}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-xs text-slate-400 mt-3">資料來源：各航空公司官網，更新日期 2026-04-08</p>
-        </div>
       )}
+
+      {guide && <AdBanner slot="country-mid" />}
 
       {/* 工具連結 */}
       <div className="mb-6 rounded-[8px] border border-brand-100 bg-[var(--color-surface-card)] p-6">
@@ -234,7 +263,7 @@ export default async function CountryPage({ params }: { params: Promise<{ code: 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <Link href="/tools/currency" className="p-3 rounded-[8px] bg-brand-50 hover:bg-brand-100 text-center transition-colors">
             <span className="text-2xl block mb-1">💱</span>
-            <span className="text-sm font-medium text-brand-700">{country.currencyName}匯率換算</span>
+            <span className="text-sm font-medium text-brand-700">{country.currencyName}即時匯率換算</span>
           </Link>
           <Link href="/tools/timezone" className="p-3 rounded-[8px] bg-brand-50 hover:bg-brand-100 text-center transition-colors">
             <span className="text-2xl block mb-1">🕐</span>
@@ -289,7 +318,7 @@ export default async function CountryPage({ params }: { params: Promise<{ code: 
 
       <FaqSection title={`${country.nameZh}旅遊常見問題`} faqs={faqs} />
 
-      <AdBanner slot="country-btm" />
+      {guide && <AdBanner slot="country-btm" />}
     </div>
   );
 }

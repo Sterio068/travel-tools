@@ -18,6 +18,8 @@ export interface CountryInfo {
   frequencyLabel?: string;
   visaRequired: boolean;
   visaFreeDays?: number;
+  /** 卡片用簡短簽證標籤，例如「落地簽 30 天」；未設定時依 visaRequired / visaFreeDays 產生 */
+  visaLabel?: string;
   tippingCulture: "none" | "optional" | "expected";
   tippingPercent?: number;
   drinkingAge: number;

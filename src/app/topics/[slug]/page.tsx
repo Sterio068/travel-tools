@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { FaqSection } from "@/components/seo/FaqSection";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { COUNTRIES } from "@/data/countries";
+import { COUNTRIES, getVisaLabel } from "@/data/countries";
 import { TOOLS } from "@/data/constants";
 import {
   TOPIC_CLUSTERS,
@@ -272,7 +272,7 @@ export default async function TopicClusterPage({
                 <span className="text-4xl block mb-2">{country.flag}</span>
                 <h3 className="font-bold text-brand-900">{country.nameZh}</h3>
                 <p className="text-xs text-slate-500 mt-1">
-                  {country.visaRequired ? "需簽證" : `免簽 ${country.visaFreeDays} 天`} · {country.currency}
+                  {getVisaLabel(country)} · {country.currency}
                 </p>
               </Link>
             ))}

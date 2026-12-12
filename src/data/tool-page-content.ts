@@ -202,7 +202,7 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
       path: "/tools/visa",
     },
     groupId: "entry",
-    updatedAt: "2026-05-09",
+    updatedAt: "2026-12-12",
     primaryAction: "查詢簽證需求",
     answerTitle: "免簽是不是代表不用準備入境資料？",
     answer: "不是。免簽通常只代表不用事先申請簽證，仍可能需要回程機票、住宿地址、旅費證明、電子入境卡或旅遊授權。",
@@ -212,7 +212,7 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
       { name: "準備入境文件", text: "整理回程機票、住宿資訊與必要電子表單。" },
     ],
     checklist: ["護照效期建議至少 6 個月以上。", "美國 ESTA、加拿大 eTA 不等於傳統免簽。", "入境規定可能變動，出發前仍需查官方資訊。"],
-    sources: ["外交部領事事務局公開資訊", "各國移民或旅遊官方網站", "站內國家速查資料"],
+    sources: ["外交部領事事務局「國人可以免簽證、落地簽證及電子簽證前往之國家與地區」（2026-12-11 更新版，本站 2026-12-12 查核）", "各國移民或旅遊官方網站", "站內國家速查資料"],
   },
   customs: {
     slug: "customs",
