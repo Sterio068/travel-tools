@@ -88,7 +88,7 @@ export const COUNTRIES: CountryInfo[] = [
     plugType: ["A", "B", "C"], voltage: 220, frequency: 60,
     visaRequired: false, visaFreeDays: 14,
     tippingCulture: "optional", tippingPercent: 10,
-    drinkingAge: 18, emergencyNumber: "117", drivingSide: "right",
+    drinkingAge: 18, emergencyNumber: "911", drivingSide: "right",
     languages: ["菲律賓語", "英語"], flightHours: 2.5, bestMonths: [1, 2, 3, 4],
     visaLabel: "免簽 14 天",
     entryRequirements: "免簽 14 天（措施至 2027-06-30）；需停留較久可申請電子簽證 ETA，停留 30 天。",
