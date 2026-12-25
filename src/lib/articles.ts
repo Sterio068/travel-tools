@@ -217,6 +217,7 @@ export const ARTICLES: ArticleMeta[] = [
     category: "safety",
     keywords: ["入境台灣", "海關規定", "免稅額度", "禁止攜帶"],
     publishedAt: "2026-04-08",
+    updatedAt: "2026-12-25",
     readingMinutes: 7,
   },
   {

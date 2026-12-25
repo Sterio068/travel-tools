@@ -229,7 +229,7 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
       path: "/tools/customs",
     },
     groupId: "entry",
-    updatedAt: "2026-05-09",
+    updatedAt: "2026-12-25",
     primaryAction: "查詢入境規定",
     answerTitle: "回台灣買伴手禮前要先查什麼？",
     answer: "先確認食品、藥品、菸酒、現金與高價商品是否有免稅、限量或申報規則。肉類製品、新鮮水果與未經檢疫動植物通常不能攜帶入境。",

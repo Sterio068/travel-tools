@@ -17,25 +17,43 @@ interface RegulationItem {
 const INBOUND_REGULATIONS: RegulationItem[] = [
   {
     icon: "💰",
-    title: "免稅額度 — 外幣現金",
-    details: ["每人可攜帶等值 USD 20,000 之外幣入境", "超過須向海關申報"],
+    title: "申報門檻 — 外幣現金",
+    details: [
+      "每人外幣現金合計等值 USD 10,000 以下免申報",
+      "超過須走紅線申報；據實申報後可全數攜入，並非攜帶上限",
+    ],
+    category: "需申報",
+  },
+  {
+    icon: "🛍️",
+    title: "免稅額度 — 自用及家用行李",
+    details: [
+      "符合規定的自用及家用行李完稅價格合計 TWD 35,000 以下免稅",
+      "超過須走紅線申報；不含管制品、菸酒及其他依法已免稅的物品",
+      "帶貨營利，或經常出入境且有違規紀錄者，不適用此額度",
+    ],
     category: "免稅額度",
   },
   {
     icon: "🚬",
     title: "免稅額度 — 菸品",
     details: [
+      "年滿 20 歲才可攜帶菸品",
       "捲菸 200 支（1 條）",
       "或雪茄 25 支",
       "或菸絲 1 磅",
-      "三者擇一，不得合併計算",
+      "免稅額度擇一，不得合併計算；其他菸品另有規定",
     ],
     category: "免稅額度",
   },
   {
     icon: "🍷",
     title: "免稅額度 — 酒類",
-    details: ["酒類 1 公升（不限瓶數）", "超過須課稅"],
+    details: [
+      "年滿 18 歲，自用酒類 1.5 公升（不限瓶數）免稅",
+      "超過 1.5 公升須走紅線申報，通常限 5 公升內補稅放行",
+      "未開放進口的大陸地區酒類限量 1 公升；超過限量另需許可或退運等處理",
+    ],
     category: "免稅額度",
   },
   {
@@ -54,11 +72,12 @@ const INBOUND_REGULATIONS: RegulationItem[] = [
     icon: "📋",
     title: "需主動申報",
     details: [
-      "超額外幣現金（等值 USD 10,000 以上）",
-      "黃金（價值 USD 20,000 以上）",
-      "有價證券（總面額 USD 10,000 以上）",
-      "超量菸酒",
-      "攜帶物品總價值超過免稅限額 TWD 20,000",
+      "外幣現金合計超過等值 USD 10,000",
+      "新台幣現金超過 TWD 100,000 或人民幣超過 CNY 20,000；超額部分依法處理，並非申報後可全數攜入",
+      "黃金價值超過等值 USD 20,000（另須辦理輸入許可及報關）",
+      "無記名等依法應申報的有價證券，總面額超過等值 USD 10,000",
+      "超過免稅數量的菸酒",
+      "符合自用及家用行李免稅規定的物品完稅價格合計超過 TWD 35,000",
     ],
     category: "需申報",
   },
@@ -216,6 +235,16 @@ export default function CustomsChecker() {
 
       <p className="text-xs text-gray-400">
         ※ 以上資訊僅供參考，實際規定以財政部關務署及相關主管機關最新公告為準。出入境前請務必確認最新法規。
+        {tab === "inbound" && (
+          <>
+            {" "}入境規定：
+            <a className="underline" href="https://web.customs.gov.tw/taipei/singlehtml/3130?cntId=cus2_157042_3130">臺北關紅線申報清單</a>
+            {"、"}
+            <a className="underline" href="https://web.customs.gov.tw/singlehtml/2222?cntId=a1ba90a5e6744b15909b0226ed55a35d">關務署免稅額與酒類規定</a>
+            {"、"}
+            <a className="underline" href="https://web.customs.gov.tw/taipei/singlehtml/3392?cntId=cus2_3392_3392_1345">現金及有價證券規定</a>。
+          </>
+        )}
       </p>
     </div>
   );
