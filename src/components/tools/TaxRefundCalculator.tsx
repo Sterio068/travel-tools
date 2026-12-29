@@ -20,20 +20,22 @@ export default function TaxRefundCalculator() {
     const amount = parseFloat(purchaseAmount);
     if (isNaN(amount) || amount <= 0) return null;
     const fee = parseFloat(feePercent);
-    return calculateTaxRefund(countryCode, amount, isNaN(fee) ? 0 : fee);
+    return calculateTaxRefund(countryCode, amount, isNaN(fee) ? undefined : fee);
   }, [countryCode, purchaseAmount, feePercent]);
+
+  const isSingapore = countryCode === "SG";
 
   const statusColor = result
     ? result.refundAvailable && result.meetsMinimum
-      ? "text-green-600 bg-green-50 border-green-200"
+      ? isSingapore ? "text-green-800 bg-green-50 border-green-200" : "text-green-600 bg-green-50 border-green-200"
       : result.refundAvailable && !result.meetsMinimum
-        ? "text-yellow-600 bg-yellow-50 border-yellow-200"
+        ? isSingapore ? "text-yellow-800 bg-yellow-50 border-yellow-200" : "text-yellow-600 bg-yellow-50 border-yellow-200"
         : "text-gray-500 bg-gray-50 border-gray-200"
     : "";
 
   const statusLabel = result
     ? result.refundAvailable && result.meetsMinimum
-      ? "可申請退稅"
+      ? isSingapore ? "達最低消費門檻（仍須符合退稅資格）" : "可申請退稅"
       : result.refundAvailable && !result.meetsMinimum
         ? "未達最低消費門檻"
         : "該國無退稅制度"
@@ -59,8 +61,8 @@ export default function TaxRefundCalculator() {
         />
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            消費金額（當地貨幣）
+          <label className={`block text-sm font-medium mb-1 ${isSingapore ? "text-brand-900" : "text-gray-700"}`}>
+            {isSingapore ? "符合退稅條件商品的含 GST 金額（S$）" : "消費金額（當地貨幣）"}
           </label>
           <Input
             type="number"
@@ -75,7 +77,7 @@ export default function TaxRefundCalculator() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className={`block text-sm font-medium mb-1 ${isSingapore ? "text-brand-900" : "text-gray-700"}`}>
             退款手續費（佔退稅金額 %，選填）
           </label>
           <Input
@@ -89,8 +91,10 @@ export default function TaxRefundCalculator() {
               setFeePercent(e.target.value)
             }
           />
-          <p className="mt-1 text-xs text-gray-500">
-            日本 2026/11/1 起改為出境後退款，各店家與退款業者的手續費不同，結帳前可向店家確認。
+          <p className={`mt-1 text-xs ${isSingapore ? "text-brand-700" : "text-gray-500"}`}>
+            {isSingapore
+              ? "新加坡實際退款會扣手續費，留空表示未知；可輸入店家告知的費用比例（0–100%）作情境試算。"
+              : "日本 2026/11/1 起改為出境後退款，各店家與退款業者的手續費不同，結帳前可向店家確認。"}
           </p>
         </div>
       </Card>
@@ -115,26 +119,29 @@ export default function TaxRefundCalculator() {
           {/* 退稅金額 */}
           {result.refundAvailable && result.meetsMinimum && (
             <div className="text-center my-6">
-              <p className="text-sm text-gray-500 mb-1">預估退稅金額</p>
-              <p className="text-4xl font-bold text-green-600">
+              <p className={`text-sm mb-1 ${isSingapore ? "text-gray-700" : "text-gray-500"}`}>{isSingapore ? "內含 GST（扣費前估算）" : "預估退稅金額"}</p>
+              <p className={`text-4xl font-bold ${isSingapore ? "text-green-700" : "text-green-600"}`}>
                 {result.currencySymbol}
                 {result.estimatedRefund.toLocaleString(undefined, {
                   minimumFractionDigits: 2,
                   maximumFractionDigits: 2,
                 })}
               </p>
-              <p className="text-sm text-gray-500 mt-1">
-                退稅比例 {result.refundPercent}%
+              <p className={`text-sm mt-1 ${isSingapore ? "text-gray-700" : "text-gray-500"}`}>
+                {isSingapore ? "法定 GST 9%；含稅金額 × 9/109" : `退稅比例 ${result.refundPercent}%`}
               </p>
-              {result.feePercent > 0 && (
+              {isSingapore && result.netRefund === null && (
+                <p className="mt-4 text-sm text-gray-600">手續費未知，無法估算實領金額；請以 eTRS 退款明細為準。</p>
+              )}
+              {result.feePercent !== null && result.refundFee !== null && result.netRefund !== null && (isSingapore || result.feePercent > 0) && (
                 <div className="mt-4 text-sm text-gray-600 space-y-1">
                   <p>
                     手續費 {result.feePercent}%：−{result.currencySymbol}
-                    {result.refundFee.toLocaleString()}
+                    {isSingapore ? result.refundFee.toFixed(2) : result.refundFee.toLocaleString()}
                   </p>
                   <p className="text-lg font-semibold text-green-700">
-                    實際拿到 {result.currencySymbol}
-                    {result.netRefund.toLocaleString()}
+                    {isSingapore ? "扣費後情境試算" : "實際拿到"} {result.currencySymbol}
+                    {isSingapore ? result.netRefund.toFixed(2) : result.netRefund.toLocaleString()}
                   </p>
                 </div>
               )}

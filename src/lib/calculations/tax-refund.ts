@@ -13,26 +13,29 @@ export interface TaxRefundResult {
   minPurchaseBasis: string;
   refundPercent: number;
   estimatedRefund: number;
-  /** 店家或退款業者收取的手續費比例（佔退稅金額 %） */
-  feePercent: number;
-  refundFee: number;
-  /** 扣除手續費後實際拿到的金額 */
-  netRefund: number;
+  /** 試算手續費比例（佔退稅金額 %；新加坡未知時為 null） */
+  feePercent: number | null;
+  refundFee: number | null;
+  /** 扣除試算手續費後的預估金額（未知時為 null） */
+  netRefund: number | null;
   notes: string;
 }
 
 export function calculateTaxRefund(
   countryCode: string,
   purchaseAmount: number,
-  feePercent = 0,
+  feePercent?: number,
 ): TaxRefundResult | null {
-  const fee = Number.isFinite(feePercent)
-    ? Math.min(Math.max(feePercent, 0), 100)
+  const quotedFee = feePercent ?? NaN;
+  const fee = Number.isFinite(quotedFee)
+    ? Math.min(Math.max(quotedFee, 0), 100)
     : 0;
   const country = COUNTRIES.find((c) => c.code === countryCode);
   if (!country) return null;
 
   const { taxRefund } = country;
+  const isSingapore = country.code === "SG";
+  if (isSingapore && (!Number.isSafeInteger(Math.round(purchaseAmount * 100)) || purchaseAmount < 0)) return null;
 
   if (!taxRefund.available) {
     return {
@@ -57,11 +60,20 @@ export function calculateTaxRefund(
   const minPurchase = taxRefund.minPurchase || 0;
   const meetsMinimum = purchaseAmount >= minPurchase;
   const refundPercent = taxRefund.refundPercent || 0;
-  const estimatedRefund = meetsMinimum
-    ? Math.round(purchaseAmount * refundPercent / 100)
+  // Singapore retail prices include the 9% GST: extract the tax fraction
+  // (9/109), rather than applying 9% again to the inclusive price.
+  const estimatedRefundCents = meetsMinimum && isSingapore
+    ? Math.round(purchaseAmount * refundPercent * 100 / (100 + refundPercent))
     : 0;
-  const refundFee = Math.round(estimatedRefund * fee / 100);
-  const netRefund = estimatedRefund - refundFee;
+  const estimatedRefund = isSingapore
+    ? estimatedRefundCents / 100
+    : meetsMinimum ? Math.round(purchaseAmount * refundPercent / 100) : 0;
+  const feeKnown = !isSingapore || (Number.isFinite(quotedFee) && quotedFee >= 0 && quotedFee <= 100);
+  const refundFeeCents = Math.round(estimatedRefundCents * fee / 100);
+  const refundFee = !meetsMinimum ? 0 : !feeKnown ? null
+    : isSingapore ? refundFeeCents / 100 : Math.round(estimatedRefund * fee / 100);
+  const netRefund = refundFee === null ? null
+    : isSingapore ? (estimatedRefundCents - refundFeeCents) / 100 : estimatedRefund - refundFee;
 
   return {
     countryCode: country.code,
@@ -75,7 +87,7 @@ export function calculateTaxRefund(
     minPurchaseBasis: taxRefund.minPurchaseBasis || "",
     refundPercent,
     estimatedRefund,
-    feePercent: fee,
+    feePercent: feeKnown ? fee : null,
     refundFee,
     netRefund,
     notes: taxRefund.notes || "",
