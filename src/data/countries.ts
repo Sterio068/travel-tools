@@ -66,7 +66,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["英語", "華語", "馬來語", "坦米爾語"], flightHours: 4.5, bestMonths: [2, 3, 4, 5],
     visaLabel: "免簽 30 天",
     entryRequirements: "免簽 30 天（超過 30 天須入境後申請延期）；SG Arrival Card 只在 ICA 官方網站或 MyICA App 免費填寫。",
-    taxRefund: { available: true, minPurchase: 100, refundPercent: 9, notes: "同一商店（同一 GST 登記號碼）同日最多 3 張收據合計滿 S$100（含 GST），須從樟宜或實里達機場搭機離境，以 eTRS 機台申請。" },
+    taxRefund: { available: true, minPurchase: 100, minPurchaseBasis: "含 GST", refundPercent: 9, notes: "限參加旅客退稅計畫（TRS）的店家，同日最多 3 張收據，店名及 GST 登記號碼都須相同，合計滿 S$100（含 GST）。購買後 2 個月內攜商品從樟宜或實里達機場搭機離境，以 eTRS 機台申請；實際退款須扣手續費。" },
   },
   {
     code: "HK", flag: "🇭🇰", nameZh: "香港", nameEn: "Hong Kong",

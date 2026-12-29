@@ -50,7 +50,9 @@ function buildCountryFaqs(country: CountryInfo): FaqItem[] {
   if (country.taxRefund.available) {
     faqs.push({
       question: `${country.nameZh}怎麼退稅？`,
-      answer: `${country.nameZh}退稅門檻${country.taxRefund.minPurchase ? ` ${country.currencySymbol} ${formatMoney(country.taxRefund.minPurchase)}${country.taxRefund.minPurchaseBasis ? `（${country.taxRefund.minPurchaseBasis}）` : ""}` : "依店家而定"}，退稅比例約 ${country.taxRefund.refundPercent}%。${country.taxRefund.notes || ""}`,
+      answer: country.code === "SG"
+        ? `新加坡 GST 稅率為 9%，含稅金額中的 GST 為金額 × 9/109（約 8.26%）；例如 S$1,090 含 GST S$90，實際退款還須扣除手續費。${country.taxRefund.notes || ""}`
+        : `${country.nameZh}退稅門檻${country.taxRefund.minPurchase ? ` ${country.currencySymbol} ${formatMoney(country.taxRefund.minPurchase)}${country.taxRefund.minPurchaseBasis ? `（${country.taxRefund.minPurchaseBasis}）` : ""}` : "依店家而定"}，退稅比例約 ${country.taxRefund.refundPercent}%。${country.taxRefund.notes || ""}`,
     });
   }
   faqs.push({
