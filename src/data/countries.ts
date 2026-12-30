@@ -1,4 +1,5 @@
 import type { CountryInfo } from "@/types";
+import { MALAYSIA_MDAC_REQUIREMENTS } from "./malaysia-entry";
 
 export const COUNTRIES: CountryInfo[] = [
   {
@@ -104,7 +105,7 @@ export const COUNTRIES: CountryInfo[] = [
     drinkingAge: 21, emergencyNumber: "999", drivingSide: "left",
     languages: ["馬來語", "英語", "華語"], flightHours: 4.5, bestMonths: [3, 4, 5, 9, 10],
     visaLabel: "免簽 30 天",
-    entryRequirements: "免簽 30 天。",
+    entryRequirements: MALAYSIA_MDAC_REQUIREMENTS,
     taxRefund: { available: true, minPurchase: 300, refundPercent: 6, notes: "Tourism Tax Refund，需在認證商家消費" },
   },
   {

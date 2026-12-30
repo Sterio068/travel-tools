@@ -49,7 +49,7 @@ export default function PowerBankChecker() {
     status === "ok"
       ? "不可託運，限隨身攜帶；自台灣出發每人最多 2 顆，仍須符合實際承運航空公司的規定。"
       : status === "warn"
-        ? "舊規曾允許超過 100 Wh、未超過 160 Wh 的行動電源經航空公司核准後隨身攜帶；有些航空公司現行就以 100 Wh 為上限。"
+        ? "舊規曾允許大於 100 Wh、至 160 Wh（含）的行動電源經航空公司核准後隨身攜帶；有些航空公司現行就以 100 Wh 為上限。"
         : standard === "iata-68"
           ? "依 IATA 第 68 版，超過 100 Wh 的行動電源不可隨身攜帶，也不可託運。"
           : "超過 160 Wh 的行動電源不可隨身攜帶，也不可託運。";
@@ -106,7 +106,7 @@ export default function PowerBankChecker() {
           </select>
         </label>
         <p className="mt-2 text-sm text-gray-600">
-          日航公告自 2027/1/1（日本時間）起限 100 Wh；其他航班請依實際承運航空公司公告。
+          日航公告自 2027/1/1（日本時間）起限 100 Wh；跨年去回程或轉機請逐段確認實際承運航空公司公告。
         </p>
         <p className="mt-3 text-sm text-gray-500">
           計算公式：Wh = mAh × V ÷ 1000 ={" "}
@@ -193,7 +193,7 @@ export default function PowerBankChecker() {
             "電池端子（接頭）需以絕緣膠帶或保護蓋保護",
             "依台灣民航局規定，每人最多 2 顆行動電源；分裝到不同包包也不會增加額度",
             "行動電源上須清楚標示容量（mAh 或 Wh），無標示者可能被拒絕登機",
-            "飛行中不得為行動電源本身充電；也避免用它為裝置充電，並遵守承運航空公司規定",
+            "台灣民航局提醒：機上不要用行動電源替裝置充電，也不要替行動電源充電；並遵守每一航段實際承運航空公司的規定",
             "損壞、膨脹或召回的電池禁止攜帶登機",
           ].map((rule) => (
             <li key={rule} className="flex items-start gap-2 text-sm text-gray-700">
@@ -211,6 +211,8 @@ export default function PowerBankChecker() {
         <a className="underline" href="https://www.iata.org/contentassets/6fea26dd84d24b26a7a1fd5788561d6e/dgr-68-en-2.3.c.pdf">IATA 第 68 版</a>
         {"、"}
         <a className="underline" href="https://www.jal.co.jp/jp/en/info/2026/other/260330/">日航公告</a>
+        {"、"}
+        <a className="underline" href="https://www.evaair.com/zh-tw/fly-prepare/baggage/additional-baggage-information/restrictions/">長榮航空公告</a>
         。本工具只判定行動電源容量，不適用於其他備用電池。
       </p>
     </div>

@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/lib/seo";
+import { MALAYSIA_MDAC_REQUIREMENTS, MALAYSIA_MDAC_TRANSITION } from "./malaysia-entry";
 
 /** 各工具頁面的常見問題（供 FAQ schema 與頁面顯示用） */
 export const TOOL_FAQS: Record<string, FaqItem[]> = {
@@ -53,7 +54,7 @@ export const TOOL_FAQS: Record<string, FaqItem[]> = {
     },
     {
       question: "行動電源可以託運嗎？",
-      answer: "不行。行動電源只能隨身攜帶，不可託運；台灣民航局規定每人最多 2 顆。IATA 第 68 版自 2027/1/1 起不允許超過 100 Wh 的行動電源。舊規下超過 100 Wh、未超過 160 Wh 的行動電源曾可事先申請，實際仍以承運航空公司公告為準。",
+      answer: "不行。行動電源只能隨身攜帶，不可託運；台灣民航局規定每人最多 2 顆。IATA 第 68 版自 2027/1/1 起不允許超過 100 Wh 的行動電源。2026 舊規下大於 100 Wh、至 160 Wh（含）的行動電源曾可依承運航空公司規定事先申請。請按每一航段實際承運航空公司的規定確認。",
     },
     {
       question: "可以帶幾罐液體上飛機？",
@@ -93,6 +94,10 @@ export const TOOL_FAQS: Record<string, FaqItem[]> = {
     },
   ],
   visa: [
+    {
+      question: "馬來西亞免簽還要填 MDAC 嗎？",
+      answer: `${MALAYSIA_MDAC_REQUIREMENTS}${MALAYSIA_MDAC_TRANSITION} MDAC 不是簽證，填報不代表獲准入境。`,
+    },
     {
       question: "台灣護照免簽國家有哪些？",
       answer: "依外交部領事事務局 2026-12-17 更新的清單，台灣護照可免簽前往的國家／地區有 109 個、可辦落地簽 30 個、可辦電子簽證 49 個（同一國可能同時列在兩類）。熱門目的地包括日本、韓國（各 90 天）、泰國、新加坡、馬來西亞（各 30 天）、申根區（180 天內合計 90 天）、英國（12 個月內最多 6 個月，需 ETA）、美國（90 天，需 ESTA）、加拿大（180 天，需 eTA）與紐西蘭（90 天，需 NZeTA）。",
@@ -233,7 +238,11 @@ export const TOOL_FAQS: Record<string, FaqItem[]> = {
   "power-bank": [
     {
       question: "行動電源可以帶上飛機嗎？",
-      answer: "行動電源只能隨身攜帶，不可託運；台灣民航局規定每人最多 2 顆。IATA 第 68 版自 2027/1/1 起不允許超過 100 Wh 的行動電源。舊規下超過 100 Wh、未超過 160 Wh 的行動電源曾可事先申請，實際仍以承運航空公司公告為準。",
+      answer: "行動電源只能隨身攜帶，不可託運；台灣民航局規定每人最多 2 顆。IATA 第 68 版自 2027/1/1 起不允許超過 100 Wh 的行動電源。2026 舊規下大於 100 Wh、至 160 Wh（含）的行動電源曾可依承運航空公司規定事先申請。請按每一航段實際承運航空公司的規定確認。",
+    },
+    {
+      question: "飛機上可以使用行動電源充電嗎？",
+      answer: "台灣民航局提醒：機上不要用行動電源替裝置充電，也不要替行動電源充電；長榮航空自進入航空器起禁止上述使用與充電。請遵守每一航段實際承運航空公司的規定。",
     },
     {
       question: "mAh 怎麼換算成 Wh？",

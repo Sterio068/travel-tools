@@ -85,7 +85,7 @@ export const ARTICLES: ArticleMeta[] = [
     category: "packing",
     keywords: ["行動電源", "託運", "電池規定", "鋰電池", "瓦時"],
     publishedAt: "2026-04-08",
-    updatedAt: "2026-12-27",
+    updatedAt: "2026-12-30",
     readingMinutes: 6,
   },
   {
@@ -95,7 +95,7 @@ export const ARTICLES: ArticleMeta[] = [
     category: "visa",
     keywords: ["免簽國家", "台灣護照", "免簽", "落地簽"],
     publishedAt: "2026-04-08",
-    updatedAt: "2026-12-27",
+    updatedAt: "2026-12-30",
     readingMinutes: 9,
   },
   {

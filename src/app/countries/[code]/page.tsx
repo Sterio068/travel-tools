@@ -5,6 +5,7 @@ import { AdBanner } from "@/components/ads/AdBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { COUNTRIES, getCountryCodes, getVisaLabel } from "@/data/countries";
 import { getCountryGuide, type CountryGuide } from "@/data/country-guides";
+import { MALAYSIA_BOCA, MALAYSIA_MDAC_PORTAL, MALAYSIA_MDAC_NOTICE, MALAYSIA_MDAC_FAQ, MALAYSIA_MDAC_TRANSITION } from "@/data/malaysia-entry";
 import { ARTICLES } from "@/lib/articles";
 import { buildPageMetadata, type FaqItem } from "@/lib/seo";
 import { formatMoney } from "@/lib/format";
@@ -19,6 +20,12 @@ function buildCountryFaqs(country: CountryInfo): FaqItem[] {
       ? `需要。台灣護照前往${country.nameZh}需事先辦理簽證或電子簽證（${getVisaLabel(country)}）。${country.entryRequirements}`
       : `不需要傳統簽證（${getVisaLabel(country)}）。${country.entryRequirements}`,
   });
+  if (country.code === "MY") {
+    faqs.push({
+      question: "馬來西亞免簽還需要填 MDAC 嗎？",
+      answer: `${country.entryRequirements}${MALAYSIA_MDAC_TRANSITION} MDAC 不是簽證，填報不代表獲准入境。`,
+    });
+  }
   faqs.push({
     question: `${country.nameZh}跟台灣差幾個小時？`,
     answer:
@@ -215,6 +222,24 @@ export default async function CountryPage({ params }: { params: Promise<{ code: 
         </div>
       )}
 
+      {country.code === "MY" && (
+        <section aria-labelledby="malaysia-mdac-title" className="mb-6 rounded-[8px] border border-brand-100 bg-[var(--color-surface-card)] p-6">
+          <h2 id="malaysia-mdac-title" className="text-xl font-bold text-brand-900">馬來西亞入境卡 MDAC</h2>
+          <p className="mt-3 text-sm leading-7 text-brand-800">{country.entryRequirements}</p>
+          <p className="mt-2 text-sm leading-7 text-brand-800">{MALAYSIA_MDAC_TRANSITION}</p>
+          <a href={MALAYSIA_MDAC_PORTAL} className="mt-3 inline-block font-semibold text-brand-600 underline underline-offset-2">MDAC 官方免費填報</a>
+          <p className="mt-3 text-sm leading-6 text-slate-500">
+            舊表單跨年是否須重填，以官方指引為準；其他身分的豁免請查官方 FAQ。MDAC 並非簽證，填報不保證入境。
+          </p>
+          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-brand-600">
+            <a href={MALAYSIA_BOCA} className="underline underline-offset-2">台灣領事局</a>
+            <a href={MALAYSIA_MDAC_NOTICE} className="underline underline-offset-2">馬來西亞移民局公告</a>
+            <a href={MALAYSIA_MDAC_FAQ} className="underline underline-offset-2">內政部 FAQ</a>
+          </p>
+          <p className="mt-2 text-xs text-slate-500">MDAC 資訊查核：2026-12-30；其他欄位仍為基本資料參考。</p>
+        </section>
+      )}
+
       {/* 速查卡 */}
       <div className="mb-6 rounded-[8px] border border-brand-100 bg-[var(--color-surface-card)] p-6 md:p-8">
         <h2 className="text-xl font-bold text-brand-900 mb-4">基本資訊</h2>
@@ -228,7 +253,7 @@ export default async function CountryPage({ params }: { params: Promise<{ code: 
           <InfoRow icon="🚗" label="駕駛方向" value={country.drivingSide === "left" ? "靠左行駛" : "靠右行駛"} />
           <InfoRow icon="💵" label="小費" value={country.tippingCulture === "none" ? "不需要小費" : country.tippingCulture === "optional" ? `可給可不給（約 ${country.tippingPercent || 10}%）` : `需要小費（約 ${country.tippingPercent || 15}%）`} />
           <InfoRow icon="📞" label="緊急電話" value={country.emergencyNumber} />
-          {!guide && <InfoRow icon="📋" label="入境需求" value={country.entryRequirements} />}
+          {!guide && country.code !== "MY" && <InfoRow icon="📋" label="入境需求" value={country.entryRequirements} />}
         </dl>
       </div>
 
