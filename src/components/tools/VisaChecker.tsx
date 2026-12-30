@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { COUNTRIES, getVisaLabel } from "@/data/countries";
+import { MALAYSIA_MDAC_PORTAL, MALAYSIA_MDAC_TRANSITION } from "@/data/malaysia-entry";
 
 type FilterType = "all" | "visa-free" | "visa-required";
 
@@ -110,10 +112,10 @@ export default function VisaChecker() {
         {filteredCountries.map((country) => (
           <Card
             key={country.code}
-            className="p-4 flex flex-col items-center text-center gap-2 transition-colors hover:border-brand-300 hover:bg-brand-50/40"
+            className={`p-4 flex flex-col items-center text-center gap-2 transition-colors hover:border-brand-300 hover:bg-brand-50/40 ${country.code === "MY" ? "col-span-2" : ""}`}
           >
             <span className="text-3xl">{country.flag}</span>
-            <p className="font-medium text-sm text-gray-900 leading-tight">
+            <p className={`font-medium text-sm leading-tight ${country.code === "MY" ? "text-brand-900" : "text-gray-900"}`}>
               {country.nameZh}
             </p>
 
@@ -129,13 +131,22 @@ export default function VisaChecker() {
             )}
 
             {/* 簽證類型與天數 */}
-            <p className="text-xs text-gray-500">{getVisaLabel(country)}</p>
+            <p className={`text-xs ${country.code === "MY" ? "text-brand-700" : "text-gray-500"}`}>{getVisaLabel(country)}</p>
 
             {/* 入境條件 */}
             {country.entryRequirements && (
-              <p className="text-xs text-gray-400 leading-snug">
+              <p className={`text-xs leading-snug ${country.code === "MY" ? "text-brand-800 text-left w-full" : "text-gray-400"}`}>
                 {country.entryRequirements}
               </p>
+            )}
+            {country.code === "MY" && (
+              <div className="w-full space-y-2 text-left text-xs leading-snug text-brand-800">
+                <p>{MALAYSIA_MDAC_TRANSITION}</p>
+                <a href={MALAYSIA_MDAC_PORTAL} className="block py-2 font-semibold text-brand-600 underline underline-offset-2">
+                  MDAC 官方免費填報
+                </a>
+                <Link href="/countries/my" prefetch={false} className="block py-2 text-brand-600 underline underline-offset-2">跨年填報說明</Link>
+              </div>
             )}
           </Card>
         ))}
