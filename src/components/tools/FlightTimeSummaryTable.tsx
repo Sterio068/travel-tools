@@ -1,5 +1,5 @@
 // 飛行時間頁的摘要表：桃園出發直飛的常見航班表定時間。
-// 2027-01-01 依航空公司表定時刻核對（FlightMapper 班表與 trip.com 航班資訊），
+// 2027-01-01 依航空公司表定時刻核對（FlightMapper 現行冬季班表、trip.com、Airportia 航班資訊），
 // 例子欄列出可追溯的航班編號；同一航線不同月份、不同航班的表定時間會不同，所以寫範圍或約略值。
 export const FLIGHT_TIME_SUMMARY_ROWS: { region: string; city: string; time: string; example: string }[] = [
   { region: "港澳", city: "香港", time: "約 1 小時 50 分–2 小時 15 分", example: "長榮 BR851、BR857" },
@@ -16,7 +16,7 @@ export const FLIGHT_TIME_SUMMARY_ROWS: { region: string; city: string; time: str
   { region: "歐洲", city: "米蘭", time: "約 14 小時 40 分", example: "長榮 BR95" },
   { region: "歐洲", city: "巴黎", time: "約 14 小時 20 分–15 小時 40 分（依月份）", example: "長榮 BR87" },
   { region: "歐洲", city: "法蘭克福", time: "約 15 小時", example: "華航 CI61" },
-  { region: "歐洲", city: "倫敦", time: "約 15 小時 30 分", example: "華航 CI81" },
+  { region: "歐洲", city: "倫敦", time: "約 14 小時 10 分", example: "華航 CI81" },
 ];
 
 export function FlightTimeSummaryTable() {
