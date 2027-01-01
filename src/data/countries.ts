@@ -129,7 +129,7 @@ export const COUNTRIES: CountryInfo[] = [
     visaRequired: false, visaFreeDays: 180,
     tippingCulture: "optional", tippingPercent: 10,
     drinkingAge: 18, emergencyNumber: "999", drivingSide: "left",
-    languages: ["英語"], flightHours: 14, bestMonths: [5, 6, 7, 8, 9],
+    languages: ["英語"], flightHours: 15.5, bestMonths: [5, 6, 7, 8, 9],
     visaLabel: "免簽 6 個月（需 ETA）",
     entryRequirements: "12 個月內停留不超過 6 個月；2025-01-08 起須事先上網申請英國 ETA 電子旅行憑證。",
     taxRefund: { available: false, notes: "英國已於 2021 年取消 VAT Refund" },

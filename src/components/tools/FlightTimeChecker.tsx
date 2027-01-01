@@ -15,9 +15,9 @@ function getGroup(hours: number): FlightGroup {
 
 const GROUP_ORDER: FlightGroup[] = ["短程", "中程", "長程"];
 const GROUP_LABELS: Record<FlightGroup, string> = {
-  短程: "短程（4 小時以內）",
-  中程: "中程（4 – 8 小時）",
-  長程: "長程（8 小時以上）",
+  短程: "短程（未滿 4 小時）",
+  中程: "中程（4–8 小時）",
+  長程: "長程（超過 8 小時）",
 };
 const GROUP_COLORS: Record<FlightGroup, string> = {
   短程: "bg-emerald-500",
