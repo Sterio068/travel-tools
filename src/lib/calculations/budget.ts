@@ -2,6 +2,13 @@ import { DAILY_BUDGET_REFERENCE, FLIGHT_COST_REFERENCE, STATIC_EXCHANGE_RATES } 
 import { COUNTRIES } from "@/data/countries";
 import type { BudgetEstimate } from "@/types";
 
+/** 每日預算（住宿、餐飲、交通、活動、購物、雜支）的拆分比例，每種風格加總都是 1 */
+export const DAILY_BUDGET_SPLIT = {
+  budget: { accommodation: 0.3, food: 0.3, transport: 0.15, activities: 0.1, shopping: 0.05, misc: 0.1 },
+  moderate: { accommodation: 0.35, food: 0.25, transport: 0.15, activities: 0.15, shopping: 0.05, misc: 0.05 },
+  luxury: { accommodation: 0.4, food: 0.2, transport: 0.15, activities: 0.15, shopping: 0.05, misc: 0.05 },
+} as const;
+
 export function calculateBudget(
   countryCode: string,
   days: number,
@@ -25,12 +32,13 @@ export function calculateBudget(
       ? flightRef.moderate
       : flightRef.budget;
 
-  // 各項佔比拆解
-  const accommodationRatio = style === "budget" ? 0.30 : style === "moderate" ? 0.35 : 0.40;
-  const foodRatio = style === "budget" ? 0.30 : style === "moderate" ? 0.25 : 0.20;
-  const transportRatio = 0.15;
-  const activitiesRatio = style === "budget" ? 0.10 : 0.15;
-  const shoppingRatio = style === "budget" ? 0.05 : 0.10;
+  // 每日預算的拆分比例（六項加總 100%）；機票、保險另計
+  const ratios = DAILY_BUDGET_SPLIT[style];
+  const accommodationRatio = ratios.accommodation;
+  const foodRatio = ratios.food;
+  const transportRatio = ratios.transport;
+  const activitiesRatio = ratios.activities;
+  const shoppingRatio = ratios.shopping;
 
   const dailyTotal = dailyBudget;
   const accommodation = Math.round(dailyTotal * accommodationRatio * days * travelers);
@@ -40,7 +48,7 @@ export function calculateBudget(
   const shopping = Math.round(dailyTotal * shoppingRatio * days * travelers);
   const flights = Math.round(flightCost * travelers);
   const insurance = Math.round(days * 50 * travelers);
-  const misc = Math.round(dailyTotal * 0.05 * days * travelers);
+  const misc = Math.round(dailyTotal * ratios.misc * days * travelers);
 
   const totalTWD = accommodation + food + transport + activities + shopping + flights + insurance + misc;
 

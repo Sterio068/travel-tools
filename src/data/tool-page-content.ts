@@ -21,7 +21,8 @@ export interface ToolPageContent {
   answer: string;
   steps: ToolPageStep[];
   checklist: string[];
-  sources: string[];
+  /** 純文字或可點的官方連結 */
+  sources: (string | { label: string; href: string })[];
 }
 
 export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
@@ -104,7 +105,7 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
       { name: "查看明細", text: "把總額拆成機票、住宿、餐飲、交通、活動與雜支。" },
     ],
     checklist: ["保留 10% 到 20% 緊急預備金。", "購物預算最好另外列出，避免壓縮必要支出。", "旺季、連假與展會期間住宿差異很大。"],
-    sources: ["每日花費與機票金額為本站整理的估算參考值，不是官方統計", "各項明細以固定比例拆分住宿、餐飲、交通、活動與購物", "實際價格請以航空公司與訂房網站當下報價為準"],
+    sources: ["每日花費與機票金額為本站整理的估算參考值，不是官方統計", "每日預算包含住宿、餐飲、交通、活動、購物與雜支六項，依固定比例拆分且加總為 100%；機票與保險另計", "實際價格請以航空公司與訂房網站當下報價為準"],
   },
   "expense-tracker": {
     slug: "expense-tracker",
@@ -139,26 +140,36 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
     faqKey: "tax-refund",
     title: "退稅計算機",
     eyebrow: "金額規劃",
-    description: "選擇國家並輸入購物金額，估算退稅比例、最低門檻與可退稅金額。",
-    schemaDescription: "旅遊購物退稅試算工具，支援日本、韓國、歐洲等目的地的退稅門檻與比例估算。",
+    description: "選擇國家並輸入購物金額，查看是否達到退稅門檻；查得到官方稅率算法的國家（日本、新加坡、澳洲）另外算出稅額。",
+    schemaDescription: "旅遊購物退稅門檻查詢與稅額試算工具，依各國稅務與海關官方說明整理日本、韓國、泰國、新加坡、澳洲與法、德、義等目的地的門檻。",
     metadata: {
-      title: "退稅計算機｜日本、韓國、歐洲購物退稅金額試算",
-      description: "快速計算各國旅遊購物退稅金額，包含最低消費門檻與退稅比例。日本、韓國、歐洲退稅怎麼算？一鍵試算不吃虧。",
+      title: "退稅計算機｜日本、韓國、歐洲購物退稅門檻與稅額試算",
+      description: "依官方說明整理各國購物退稅門檻：日本未稅 ¥5,000、韓國 ₩15,000、法國超過 €100、德國超過 €50、義大利每張發票超過 €70。日本、新加坡、澳洲可依法定稅率試算稅額。",
       keywords: ["退稅計算", "日本退稅", "韓國退稅", "歐洲退稅", "Tax Refund"],
       path: "/tools/tax-refund",
     },
     groupId: "money",
     updatedAt: "2027-01-02",
-    primaryAction: "計算退稅金額",
-    answerTitle: "退稅金額為什麼常低於法定稅率？",
-    answer: "旅客實際拿到的退稅金額通常會扣掉退稅代辦手續費，所以會低於當地 VAT 或消費稅稅率。試算結果適合估算購物決策，實際以店家與退稅公司單據為準。",
+    primaryAction: "查詢退稅門檻",
+    answerTitle: "為什麼有些國家只查門檻、不算金額？",
+    answer: "日本、新加坡、澳洲的官方說明寫明了稅率和計算基準，所以本工具依法定稅率算出稅額（扣手續費前）。韓國、泰國與歐洲各國的實拿金額依退稅公司和金額級距而定，查不到可以套用的官方算法，所以只判斷是否達到門檻，不估算金額。",
     steps: [
-      { name: "選擇購物國家", text: "不同國家的最低消費門檻與退稅比例不同。" },
-      { name: "輸入消費金額", text: "以同店同日或單筆消費規則判斷是否達標。" },
-      { name: "確認退稅流程", text: "出境前準備護照、收據、退稅單與未使用商品。" },
+      { name: "選擇購物國家", text: "各國門檻的計算基準不同，有含稅、未稅、每張發票或同店同日合計。" },
+      { name: "輸入消費金額", text: "依該國的計算基準輸入金額；法、德、義的門檻是「超過」，剛好等於門檻不符合。" },
+      { name: "確認退稅流程", text: "出境前準備護照、收據、退稅單與商品，要託運的商品在交付託運前完成查驗。" },
     ],
-    checklist: ["退稅商品通常要在規定期限內攜出。", "部分消耗品不可在當地拆封使用。", "機場退稅可能排隊，建議提早到機場。"],
-    sources: ["日本觀光廳：リファンド方式說明（2027-01-02 核對）", "法國海關 PABLO、德國海關 Tax-free shopping、西班牙稅務署 DIVA 說明（2027-01-02 核對）", "退稅比例為扣除手續費後的估算值，實際以退稅單為準"],
+    checklist: ["商品要在各國規定的期限內帶出境，期限在工具結果的說明裡。", "達到金額門檻不等於一定能退，還要符合旅客身分與商品條件。", "機場退稅可能排隊，建議提早到機場。"],
+    sources: [
+      { label: "日本觀光廳：リファンド方式とは", href: "https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" },
+      { label: "韓國觀光公社：Tax Refund Guide", href: "https://english.visitkorea.or.kr/svc/contents/infoHtmlView.do?vcontsId=248765" },
+      { label: "泰國稅務廳：VAT Refund for Tourists — Conditions", href: "https://vrtmap.rd.go.th/gps/en/Conditions.aspx" },
+      { label: "新加坡 IRAS：Tourist Refund Scheme", href: "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/consumers/tourist-refund-scheme" },
+      { label: "澳洲邊境執法局：Tourist Refund Scheme", href: "https://www.abf.gov.au/entering-and-leaving-australia/tourist-refund-scheme" },
+      { label: "法國海關：PABLO 退稅說明", href: "https://www.douane.gouv.fr/en/fiche/eligibility-vat-refunds-pablo" },
+      { label: "德國海關：Tax-free shopping", href: "https://zoll.de/EN/Private-individuals/Travel/Leaving-Germany/Tax-free-shopping/tax-free-shopping.html" },
+      { label: "義大利海關：旅客退稅", href: "https://www.adm.gov.it/portale/en/rimborso-iva" },
+      "以上 2027-01-02 核對；手續費依店家與退稅公司而定，實際以退稅單為準",
+    ],
   },
   tip: {
     slug: "tip",
@@ -293,7 +304,7 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
       { name: "比較三種方案", text: "同時看方便性、當地電話需求、共享裝置與估算成本。" },
     ],
     checklist: ["eSIM 安裝後通常不可轉移到另一支手機。", "多數旅遊 eSIM 只提供上網，不含當地電話。", "Wi-Fi 分享器適合多人共用，但分開行動時較不方便。"],
-    sources: ["旅遊 eSIM、SIM 卡與 Wi-Fi 分享器常見方案區間", "站內 eSIM vs SIM 卡文章", "使用者輸入的旅程條件與本機估算"],
+    sources: ["旅遊 eSIM、SIM 卡與 Wi-Fi 分享器常見方案區間", "使用者輸入的旅程條件與本機估算"],
   },
   baggage: {
     slug: "baggage",

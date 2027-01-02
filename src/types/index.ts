@@ -34,7 +34,18 @@ export interface CountryInfo {
     minPurchase?: number;
     /** 門檻的計算基準，例如「未稅」或「含稅」 */
     minPurchaseBasis?: string;
-    refundPercent?: number;
+    /** true：門檻是「超過」這個金額；false：「達到」即可 */
+    minExclusive?: boolean;
+    /**
+     * 試算方式（只有查得到官方依據的國家才做金額試算）：
+     * - inclusive：輸入含稅價，取出內含稅額（金額 × 稅率 / (100 + 稅率)）
+     * - exclusive：輸入未稅價，乘上稅率
+     * - threshold：只判斷是否達到門檻，不估算金額
+     * - info：只顯示說明
+     */
+    calc?: "inclusive" | "exclusive" | "threshold" | "info";
+    /** calc 為 inclusive 或 exclusive 時使用的法定稅率（%） */
+    taxRatePercent?: number;
     notes?: string;
   };
 }

@@ -15,7 +15,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["日語"], flightHours: 3, bestMonths: [3, 4, 10, 11],
     visaLabel: "免簽 90 天",
     entryRequirements: "免簽每次最多 90 天，限護照載有身分證統一編號者，原則上為觀光等短期目的；不可從事有報酬工作。",
-    taxRefund: { available: true, minPurchase: 5000, minPurchaseBasis: "未稅", refundPercent: 10, notes: "2026/11/1 起已改為先付含稅價、出境退款：同一店家同日滿 ¥5,000（未稅），購買日起 90 天內出境，託運前在機場終端機刷護照。食品飲料稅率 8%，實拿金額依店家手續費而定。" },
+    taxRefund: { available: true, calc: "exclusive", taxRatePercent: 10, minPurchase: 5000, minPurchaseBasis: "未稅", notes: "日本觀光廳：2026/11/1 起的購買改為先付含稅價、出境後退款；同一店家同一天未稅滿 ¥5,000，購買日起 90 天內出境，託運行李前在免稅終端機刷護照。試算以一般稅率 10% 計，食品飲料等適用 8%；日本國稅廳公告 2027/4/1 至 2029/3/31 飲食料品稅率調降，實際稅率以當時公告為準。各店退款手續費不同。" },
   },
   {
     code: "KR", flag: "🇰🇷", nameZh: "韓國", nameEn: "South Korea",
@@ -28,7 +28,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["韓語"], flightHours: 2.5, bestMonths: [4, 5, 9, 10],
     visaLabel: "免簽 90 天",
     entryRequirements: "免簽 90 天。韓國 K-ETA 暫時免申請措施已公告延長至 2027-12-31，是否屬免申請對象以 K-ETA 官網依國籍顯示為準。",
-    taxRefund: { available: true, minPurchase: 15000, refundPercent: 10, notes: "購買金額 ₩15,000 以上，商品須於購買後 3 個月內帶出韓國；即時退稅（店內直接扣稅）單筆未滿 ₩1,000,000、整趟合計 ₩5,000,000 以內。" },
+    taxRefund: { available: true, calc: "threshold", minPurchase: 15000, notes: "韓國觀光公社：購買金額 ₩15,000 以上，商品須在 3 個月內帶出韓國；即時退稅適用單筆未滿 ₩1,000,000 的購買。官方說明實際退回約為購買總額的 5%～8%（依金額級距與退稅業者而定），本站不估算金額。" },
   },
   {
     code: "TH", flag: "🇹🇭", nameZh: "泰國", nameEn: "Thailand",
@@ -41,7 +41,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["泰語"], flightHours: 4, bestMonths: [11, 12, 1, 2],
     visaLabel: "免簽 30 天",
     entryRequirements: "免簽 30 天；入境前須在泰國移民局官方網站免費填寫數位入境卡 TDAC。",
-    taxRefund: { available: true, minPurchase: 2000, refundPercent: 7, notes: "在標示 VAT REFUND FOR TOURISTS 的商店，同一店家同日消費滿 ฿2,000（含稅），購買日起 60 天內從國際機場出境，託運前先給海關查驗。" },
+    taxRefund: { available: true, calc: "threshold", minPurchase: 2000, minPurchaseBasis: "含稅", notes: "泰國稅務廳：在 VAT REFUND FOR TOURISTS 商店同一店家同一天含稅 ฿2,000 以上，購買日起 60 天內隨身帶出泰國；購買總額達 ฿20,000 以上，託運前要把商品、P.P.10 表和發票正本給海關查驗。實拿金額依官方退稅表扣除手續費，本站不估算。" },
   },
   {
     code: "VN", flag: "🇻🇳", nameZh: "越南", nameEn: "Vietnam",
@@ -54,7 +54,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["越南語"], flightHours: 3, bestMonths: [2, 3, 4, 10, 11],
     visaLabel: "需電子簽證",
     entryRequirements: "台灣護照需事先申請越南電子簽證，最長停留 90 天；單次入境 US$25、多次入境 US$50，約需 3 至 7 個工作天。",
-    taxRefund: { available: true, minPurchase: 2000000, refundPercent: 10, notes: "單筆滿 2,000,000₫，需在指定店家消費" },
+    taxRefund: { available: true, calc: "info", notes: "越南有外國旅客退稅制度，但本站尚未核對官方規定，暫不提供門檻與金額試算，請以指定商店與機場退稅櫃台說明為準。" },
   },
   {
     code: "SG", flag: "🇸🇬", nameZh: "新加坡", nameEn: "Singapore",
@@ -67,7 +67,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["英語", "華語", "馬來語", "坦米爾語"], flightHours: 4.5, bestMonths: [2, 3, 4, 5],
     visaLabel: "免簽 30 天",
     entryRequirements: "免簽 30 天（超過 30 天須入境後申請延期）；SG Arrival Card 只在 ICA 官方網站或 MyICA App 免費填寫。",
-    taxRefund: { available: true, minPurchase: 100, minPurchaseBasis: "含 GST", refundPercent: 9, notes: "限參加旅客退稅計畫（TRS）的店家，同日最多 3 張收據，店名及 GST 登記號碼都須相同，合計滿 S$100（含 GST）。購買後 2 個月內攜商品從樟宜或實里達機場搭機離境，以 eTRS 機台申請；實際退款須扣手續費。" },
+    taxRefund: { available: true, calc: "inclusive", taxRatePercent: 9, minPurchase: 100, minPurchaseBasis: "含 GST", notes: "限參加旅客退稅計畫（TRS）的店家，同日最多 3 張收據，店名及 GST 登記號碼都須相同，合計滿 S$100（含 GST）。購買後 2 個月內攜商品從樟宜或實里達機場搭機離境，以 eTRS 機台申請；實際退款須扣手續費。" },
   },
   {
     code: "HK", flag: "🇭🇰", nameZh: "香港", nameEn: "Hong Kong",
@@ -93,7 +93,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["菲律賓語", "英語"], flightHours: 2.5, bestMonths: [1, 2, 3, 4],
     visaLabel: "免簽 14 天",
     entryRequirements: "免簽 14 天（措施至 2027-06-30）；需停留較久可申請電子簽證 ETA，停留 30 天。",
-    taxRefund: { available: false },
+    taxRefund: { available: false, notes: "菲律賓已立法推動外國旅客 VAT 退稅（財政部說明購物滿 PHP 3,000 可申請），但財政部表示退稅系統仍在建置，出發前請查最新實施狀態。" },
   },
   {
     code: "MY", flag: "🇲🇾", nameZh: "馬來西亞", nameEn: "Malaysia",
@@ -106,7 +106,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["馬來語", "英語", "華語"], flightHours: 4.5, bestMonths: [3, 4, 5, 9, 10],
     visaLabel: "免簽 30 天",
     entryRequirements: MALAYSIA_MDAC_REQUIREMENTS,
-    taxRefund: { available: true, minPurchase: 300, refundPercent: 6, notes: "Tourism Tax Refund，需在認證商家消費" },
+    taxRefund: { available: false, notes: "本站查不到馬來西亞現行觀光客購物退稅的官方說明，暫不提供試算。" },
   },
   {
     code: "US", flag: "🇺🇸", nameZh: "美國", nameEn: "United States",
@@ -132,7 +132,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["英語"], flightHours: 14, bestMonths: [5, 6, 7, 8, 9],
     visaLabel: "免簽 6 個月（需 ETA）",
     entryRequirements: "12 個月內停留不超過 6 個月；2025-01-08 起須事先上網申請英國 ETA 電子旅行憑證。",
-    taxRefund: { available: false, notes: "英國已於 2021 年取消 VAT Refund" },
+    taxRefund: { available: false, notes: "英國政府：英格蘭、蘇格蘭、威爾斯自 2021 年起不再提供觀光客購物退稅；北愛爾蘭另有退稅制度。" },
   },
   {
     code: "FR", flag: "🇫🇷", nameZh: "法國", nameEn: "France",
@@ -145,7 +145,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["法語"], flightHours: 15, bestMonths: [5, 6, 9, 10],
     visaLabel: "申根免簽 90 天",
     entryRequirements: "申根區每 180 天內合計最多停留 90 天。ETIAS 目前尚未啟用、也不受理申請。",
-    taxRefund: { available: true, minPurchase: 100.01, minPurchaseBasis: "含稅", refundPercent: 12, notes: "法國海關：同一店家同一天含稅超過 €100（€100.01 起算），年滿 16 歲、在法國停留未滿 6 個月；購買月份後第 3 個月底前帶出歐盟，出境時在託運前用 PABLO 機台驗證。退稅比例為扣手續費後的估算值。" },
+    taxRefund: { available: true, calc: "threshold", minPurchase: 100, minExclusive: true, minPurchaseBasis: "含稅", notes: "法國海關：含稅金額必須超過 €100（剛好 €100 不符合）。PABLO 說明頁寫同一店家同一天合計；辦理說明頁另寫同一品牌或品牌集團最多 3 天內的購買可合計，能不能合併請先問店家。需年滿 16 歲、在法國停留未滿 6 個月，購買月份後第 3 個月底前帶出歐盟，託運前在 PABLO 機台驗證。實拿金額依退稅公司而定，本站不估算。" },
   },
   {
     code: "IT", flag: "🇮🇹", nameZh: "義大利", nameEn: "Italy",
@@ -158,7 +158,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["義大利語"], flightHours: 14.5, bestMonths: [4, 5, 9, 10],
     visaLabel: "申根免簽 90 天",
     entryRequirements: "申根區每 180 天內合計最多停留 90 天。ETIAS 目前尚未啟用、也不受理申請。",
-    taxRefund: { available: true, minPurchase: 70, refundPercent: 11, notes: "門檻 €70 為站內整理值，尚未在義大利官方頁面確認，請以店家說明為準；出境時經 OTELLO 系統驗證。退稅比例為扣手續費後的估算值。" },
+    taxRefund: { available: true, calc: "threshold", minPurchase: 70, minExclusive: true, minPurchaseBasis: "每張發票", notes: "義大利海關：每張發票的商品金額必須超過 €70（2024/1/31 以前是 €154.94），商品要在開立發票後第 3 個月底前帶出歐盟，出境時經 OTELLO 系統取得海關驗證；持聯程登機證先飛歐盟境內再轉機出境的旅客，可在義大利出發機場辦理。退稅公司會從退稅額扣除服務費，本站不估算金額。" },
   },
   {
     code: "DE", flag: "🇩🇪", nameZh: "德國", nameEn: "Germany",
@@ -171,7 +171,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["德語"], flightHours: 15, bestMonths: [5, 6, 7, 8, 9],
     visaLabel: "申根免簽 90 天",
     entryRequirements: "申根區每 180 天內合計最多停留 90 天。ETIAS 目前尚未啟用、也不受理申請。",
-    taxRefund: { available: true, minPurchase: 50.01, minPurchaseBasis: "含稅", refundPercent: 14, notes: "德國海關：含稅金額超過 €50（€50.01 起算）；購買月份後第 3 個月底前出口，要託運的商品在第一個出發機場報到前給海關確認。退稅比例為扣手續費後的估算值。" },
+    taxRefund: { available: true, calc: "threshold", minPurchase: 50, minExclusive: true, minPurchaseBasis: "含稅", notes: "德國海關：含稅金額必須超過 €50，購買月份後第 3 個月底前出口；要託運的商品在第一個出發機場報到前給海關確認，隨身商品在最後一個離開歐盟的機場確認。實拿金額依退稅公司而定，本站不估算。" },
   },
   {
     code: "AU", flag: "🇦🇺", nameZh: "澳洲", nameEn: "Australia",
@@ -184,7 +184,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["英語"], flightHours: 9.5, bestMonths: [10, 11, 12, 1, 2, 3],
     visaLabel: "需電子簽證",
     entryRequirements: "需電子簽證：效期 1 年，單次停留不得超過 3 個月。",
-    taxRefund: { available: true, minPurchase: 300, refundPercent: 10, notes: "TRS 退稅，離境前 60 天內單店消費滿 A$300" },
+    taxRefund: { available: true, calc: "inclusive", taxRatePercent: 10, minPurchase: 300, minPurchaseBasis: "含 GST，同一 ABN 合計", notes: "澳洲邊境執法局：向同一個 ABN 的商家合計含 GST 至少 A$300，商品在離境前 60 天內購買並隨身帶出，出發當天在機場 TRS 櫃台申請，退回已付的 GST。GST 稅率 10%（澳洲稅務局），含稅價的內含 GST 為金額 × 1/11。" },
   },
   {
     code: "NZ", flag: "🇳🇿", nameZh: "紐西蘭", nameEn: "New Zealand",
@@ -223,7 +223,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["印尼語"], flightHours: 5, bestMonths: [4, 5, 6, 9, 10],
     visaLabel: "落地簽 30 天",
     entryRequirements: "落地簽證停留 30 天，也可事先申請電子落地簽 eVOA。",
-    taxRefund: { available: false },
+    taxRefund: { available: true, calc: "info", notes: "印尼稅務總局：外國旅客可申請 VAT 退稅，每筆交易 VAT 至少 Rp50,000，合計 VAT 至少 Rp500,000；商品要在出境前 1 個月內購買，出境當天在雅加達蘇卡諾－哈達、峇里島伍拉·賴等指定機場櫃台申請。官方頁面未標日期，出發前請再確認。" },
   },
   {
     code: "MM", flag: "🇲🇲", nameZh: "緬甸", nameEn: "Myanmar",
@@ -236,7 +236,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["緬甸語"], flightHours: 4, bestMonths: [11, 12, 1, 2],
     visaLabel: "需電子簽證",
     entryRequirements: "需事先申請電子簽證，護照效期須 6 個月以上。",
-    taxRefund: { available: false },
+    taxRefund: { available: false, notes: "本站尚未提供這個國家的退稅資料。" },
   },
   {
     code: "KH", flag: "🇰🇭", nameZh: "柬埔寨", nameEn: "Cambodia",
@@ -249,7 +249,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["高棉語"], flightHours: 3.5, bestMonths: [11, 12, 1, 2, 3],
     visaLabel: "落地簽／電子簽 30 天",
     entryRequirements: "可辦落地簽證或電子簽證，停留 30 天。",
-    taxRefund: { available: false },
+    taxRefund: { available: false, notes: "本站尚未提供這個國家的退稅資料。" },
   },
   {
     code: "MO", flag: "🇲🇴", nameZh: "澳門", nameEn: "Macau",
@@ -262,7 +262,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["廣東話", "葡萄牙語"], flightHours: 1.5, bestMonths: [10, 11, 12, 3],
     visaLabel: "免簽 30 天",
     entryRequirements: "免簽 30 天；相關規定可參考陸委會網站。",
-    taxRefund: { available: false, notes: "澳門無退稅制度" },
+    taxRefund: { available: false, notes: "本站尚未提供這個國家的退稅資料。" },
   },
 ];
 

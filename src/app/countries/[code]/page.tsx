@@ -7,8 +7,8 @@ import { COUNTRIES, getCountryCodes, getVisaLabel } from "@/data/countries";
 import { getCountryGuide, type CountryGuide } from "@/data/country-guides";
 import { MALAYSIA_BOCA, MALAYSIA_MDAC_PORTAL, MALAYSIA_MDAC_NOTICE, MALAYSIA_MDAC_FAQ, MALAYSIA_MDAC_TRANSITION } from "@/data/malaysia-entry";
 import { INDEXED_ARTICLES } from "@/lib/articles";
+import { formatTaxRefundThreshold } from "@/lib/calculations/tax-refund";
 import { buildPageMetadata, type FaqItem } from "@/lib/seo";
-import { formatMoney } from "@/lib/format";
 import { FaqSection } from "@/components/seo/FaqSection";
 import type { CountryInfo } from "@/types";
 
@@ -57,9 +57,7 @@ function buildCountryFaqs(country: CountryInfo): FaqItem[] {
   if (country.taxRefund.available) {
     faqs.push({
       question: `${country.nameZh}怎麼退稅？`,
-      answer: country.code === "SG"
-        ? `新加坡 GST 稅率為 9%，含稅金額中的 GST 為金額 × 9/109（約 8.26%）；例如 S$1,090 含 GST S$90，實際退款還須扣除手續費。${country.taxRefund.notes || ""}`
-        : `${country.nameZh}退稅門檻${country.taxRefund.minPurchase ? ` ${country.currencySymbol} ${formatMoney(country.taxRefund.minPurchase)}${country.taxRefund.minPurchaseBasis ? `（${country.taxRefund.minPurchaseBasis}）` : ""}` : "依店家而定"}，退稅比例約 ${country.taxRefund.refundPercent}%。${country.taxRefund.notes || ""}`,
+      answer: `${country.nameZh}退稅門檻：${formatTaxRefundThreshold(country) || "依店家而定"}。${country.taxRefund.notes || ""}`,
     });
   }
   faqs.push({
@@ -263,15 +261,11 @@ export default async function CountryPage({ params }: { params: Promise<{ code: 
         <h2 className="text-xl font-bold text-brand-900 mb-4">🧾 退稅資訊</h2>
         {country.taxRefund.available ? (
           <div className="space-y-2">
-            <p className="text-brand-800">
-              退稅比例：<strong>{country.taxRefund.refundPercent}%</strong>
-            </p>
-            {country.taxRefund.minPurchase && (
+            {country.taxRefund.minPurchase ? (
               <p className="text-brand-800">
-                最低消費：<strong>{country.currencySymbol} {formatMoney(country.taxRefund.minPurchase)}</strong>
-                {country.taxRefund.minPurchaseBasis && `（${country.taxRefund.minPurchaseBasis}）`}
+                金額門檻：<strong>{formatTaxRefundThreshold(country)}</strong>
               </p>
-            )}
+            ) : null}
             {country.taxRefund.notes && (
               <p className="text-sm text-slate-500">{country.taxRefund.notes}</p>
             )}

@@ -30,6 +30,26 @@ describe("article index policy", () => {
     }
   });
 
+  it("shows an update date for every indexed article", () => {
+    for (const slug of INDEXED_ARTICLE_SLUGS) {
+      const meta = ARTICLES.find((a) => a.slug === slug)!;
+      expect(meta.updatedAt ?? meta.publishedAt, slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+
+  it("does not start any article with its own H1 (the page template renders the title)", () => {
+    for (const article of ARTICLES) {
+      expect(readArticle(article.slug).startsWith("# "), article.slug).toBe(false);
+    }
+  });
+
+  it("does not link indexed articles to noindex articles", () => {
+    for (const slug of INDEXED_ARTICLE_SLUGS) {
+      const targets = [...readArticle(slug).matchAll(/\]\(\/articles\/([a-z0-9-]+)/g)].map((m) => m[1]);
+      for (const target of targets) expect(isArticleIndexable(target), `${slug} -> ${target}`).toBe(true);
+    }
+  });
+
   it("keeps unreviewed articles out of the sitemap, lists and search", () => {
     const urls = sitemap().map((entry) => entry.url);
     const listed = new Set(getAllArticles().map((a) => a.slug));

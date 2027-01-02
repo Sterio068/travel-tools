@@ -163,9 +163,22 @@ export function ToolPageLayout({ content, children }: ToolPageLayoutProps) {
                 資料來源與限制
               </h2>
               <ul className="mt-3 grid gap-2 text-sm leading-6 text-slate-700">
-                {content.sources.map((source) => (
-                  <li key={source}>{source}</li>
-                ))}
+                {content.sources.map((source) =>
+                  typeof source === "string" ? (
+                    <li key={source}>{source}</li>
+                  ) : (
+                    <li key={source.href}>
+                      <a
+                        href={source.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-brand-700 underline underline-offset-2 hover:text-brand-900"
+                      >
+                        {source.label}
+                      </a>
+                    </li>
+                  ),
+                )}
               </ul>
               <p className="mt-4 text-xs leading-5 text-slate-500">
                 本工具提供旅行規劃參考；簽證、海關、保險與航空公司規定仍以官方或服務提供者最新公告為準。

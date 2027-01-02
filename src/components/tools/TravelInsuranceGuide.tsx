@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 
 interface InsuranceType {
@@ -222,18 +221,11 @@ export default function TravelInsuranceGuide() {
         </p>
       </Card>
 
-      {/* CTA */}
+      {/* 提醒 */}
       <Card className="bg-brand-500/5 p-6 text-center">
-        <p className="mb-3 text-lg font-semibold">出國旅遊，保障不能少！</p>
-        <p className="mb-4 text-sm text-gray-600">
-          建議至少投保旅平險＋不便險，讓旅途更安心。
+        <p className="text-sm text-gray-700">
+          保障內容、理賠條件與除外事項以各家保單條款為準，投保前請直接看保單。
         </p>
-        <Link
-          href="/articles/travel-insurance-guide"
-          className="inline-flex items-center px-6 py-3 rounded-[8px] bg-accent-500 text-slate-50 font-semibold hover:bg-accent-600 transition-colors"
-        >
-          閱讀投保指南 →
-        </Link>
       </Card>
     </div>
   );

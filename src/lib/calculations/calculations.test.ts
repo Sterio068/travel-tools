@@ -26,10 +26,10 @@ describe("travel calculation helpers", () => {
         activities: 1800,
         shopping: 900,
         insurance: 300,
-        misc: 900,
+        misc: 1800,
       });
-      expect(result?.totalTWD).toBe(29400);
-      expect(result?.perPersonPerDay).toBe(4900);
+      expect(result?.totalTWD).toBe(30300);
+      expect(result?.perPersonPerDay).toBe(5050);
     });
 
     it("returns null for unknown destinations and non-positive trip sizes", () => {
@@ -95,7 +95,7 @@ describe("travel calculation helpers", () => {
         refundAvailable: true,
         meetsMinimum: true,
         minPurchase: 5000,
-        refundPercent: 10,
+        taxRatePercent: 10,
         estimatedRefund: 1200,
       });
     });
@@ -105,7 +105,7 @@ describe("travel calculation helpers", () => {
       expect(calculateTaxRefund("HK", 10000)).toMatchObject({
         refundAvailable: false,
         meetsMinimum: false,
-        estimatedRefund: 0,
+        estimatedRefund: null,
       });
       expect(calculateTaxRefund("XX", 10000)).toBeNull();
     });
@@ -232,5 +232,15 @@ describe("travel calculation helpers", () => {
         }),
       ).toBeNull();
     });
+  });
+});
+
+describe("daily budget split", () => {
+  it("adds up to 100% for every travel style", async () => {
+    const { DAILY_BUDGET_SPLIT } = await import("./budget");
+    for (const split of Object.values(DAILY_BUDGET_SPLIT)) {
+      const sum = Object.values(split).reduce((a, b) => a + b, 0);
+      expect(sum).toBeCloseTo(1, 10);
+    }
   });
 });

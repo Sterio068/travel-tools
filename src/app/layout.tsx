@@ -8,6 +8,7 @@ import { BottomNav } from "@/components/layout/BottomNav";
 import { AnalyticsEvents } from "@/components/analytics/AnalyticsEvents";
 import { WebVitalsReporter } from "@/components/analytics/WebVitalsReporter";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { AdSenseLoader } from "@/components/ads/AdSenseLoader";
 import { ADSENSE_CLIENT_ID, GOOGLE_ANALYTICS_ID, SITE_URL } from "@/lib/env";
 import { organizationSchema, websiteSchema } from "@/lib/seo";
 import "../fonts/noto-sans-tc.css";
@@ -105,14 +106,7 @@ export default function RootLayout({
             </Script>
           </>
         )}
-        {ADSENSE_CLIENT_ID && (
-          <Script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
-            crossOrigin="anonymous"
-            strategy="afterInteractive"
-          />
-        )}
+        {ADSENSE_CLIENT_ID && <AdSenseLoader clientId={ADSENSE_CLIENT_ID} />}
         <AnalyticsEvents />
         <WebVitalsReporter />
         <Header />

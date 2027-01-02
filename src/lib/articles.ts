@@ -1,4 +1,5 @@
 import type { ArticleMeta, ArticleCategory } from "@/types";
+import { INDEXED_ARTICLE_SLUGS } from "@/lib/index-policy";
 
 export const CATEGORY_LABELS: Record<ArticleCategory, string> = {
   currency: "匯率換匯",
@@ -208,10 +209,10 @@ export const ARTICLES: ArticleMeta[] = [
   },
   {
     slug: "europe-tax-refund",
-    title: "歐洲退稅 3 步驟：Global Blue/Planet 教學",
-    description: "依歐盟與法、德、西、義官方頁面整理：各國退稅門檻、3 個月帶出期限，以及 PABLO、DIVA、OTELLO 海關驗證怎麼做。",
+    title: "歐洲退稅怎麼辦：各國門檻、海關驗證與轉機順序",
+    description: "依歐盟與法、德、西、義官方頁面整理：各國退稅門檻、帶出期限、PABLO／DIVA／OTELLO 驗證，以及直飛、轉機、隨身三種情況該在哪裡辦。",
     category: "currency",
-    keywords: ["歐洲退稅", "Global Blue", "退稅流程"],
+    keywords: ["歐洲退稅", "歐洲退稅門檻", "退稅流程"],
     publishedAt: "2026-04-08",
     updatedAt: "2027-01-02",
     readingMinutes: 8,
@@ -305,27 +306,7 @@ export const ARTICLES: ArticleMeta[] = [
   },
 ];
 
-/**
- * 已逐項對照官方來源查核、內文附來源連結的文章。
- * 只有這些文章會收錄（index）、列在文章列表與主題頁、進 sitemap、顯示廣告。
- * 其餘文章保留網址但設為 noindex，等補上可查證的來源後再加入此清單。
- */
-export const INDEXED_ARTICLE_SLUGS: ReadonlySet<string> = new Set([
-  "taiwan-passport-visa-free",
-  "korea-entry-requirements",
-  "schengen-entry-requirements",
-  "visit-japan-web-guide",
-  "japan-tax-refund-guide",
-  "jr-pass-guide-2026",
-  "lunar-new-year-2027-travel",
-  "power-bank-flight-rules",
-  "plug-voltage-guide",
-  "taiwan-customs-rules",
-  "cash-limit-entry",
-  "passport-lost-overseas",
-  "europe-tax-refund",
-  "budget-airline-baggage-tips",
-]);
+export { INDEXED_ARTICLE_SLUGS };
 
 export function isArticleIndexable(slug: string): boolean {
   return INDEXED_ARTICLE_SLUGS.has(slug);

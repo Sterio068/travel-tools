@@ -48,7 +48,11 @@ const toolSourceRows = Object.values(TOOL_PAGE_CONTENT)
   }))
   .sort((a, b) => a.title.localeCompare(b.title, "zh-Hant"));
 
-const uniqueSources = new Set(toolSourceRows.flatMap((row) => row.sources));
+const uniqueSources = new Set(
+  toolSourceRows.flatMap((row) =>
+    row.sources.map((source) => (typeof source === "string" ? source : source.href)),
+  ),
+);
 
 export default function SourcesPage() {
   return (
@@ -137,9 +141,17 @@ export default function SourcesPage() {
                 </Link>
               </div>
               <ul className="mt-4 list-disc pl-5 space-y-2 text-sm text-brand-700">
-                {row.sources.map((source) => (
-                  <li key={`${row.href}-${source}`}>{source}</li>
-                ))}
+                {row.sources.map((source) =>
+                  typeof source === "string" ? (
+                    <li key={`${row.href}-${source}`}>{source}</li>
+                  ) : (
+                    <li key={`${row.href}-${source.href}`}>
+                      <a href={source.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                        {source.label}
+                      </a>
+                    </li>
+                  ),
+                )}
               </ul>
             </Card>
           ))}

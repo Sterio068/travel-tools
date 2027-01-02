@@ -2,12 +2,7 @@
 
 import { useEffect } from "react";
 import { ADSENSE_CLIENT_ID, resolveAdSenseSlot } from "@/lib/env";
-
-declare global {
-  interface Window {
-    adsbygoogle?: unknown[];
-  }
-}
+import "./AdSenseLoader";
 
 interface AdBannerProps {
   slot?: string;
