@@ -9,7 +9,20 @@ export interface TipResult {
   tipAmount: number;
   totalWithTip: number;
   currencySymbol: string;
+  fractionDigits: number;
   advice: string;
+}
+
+export function parseTipInput(value: string): number | null {
+  // Accept ordinary decimal notation only, never partial or exponential input.
+  if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(value)) return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+export function tipFractionDigits(currency: string): number {
+  return new Intl.NumberFormat("en", { style: "currency", currency })
+    .resolvedOptions().maximumFractionDigits ?? 2;
 }
 
 export function calculateTip(
@@ -21,7 +34,19 @@ export function calculateTip(
   if (!country) return null;
 
   const percent = customPercent ?? country.tippingPercent ?? 0;
-  const tipAmount = Math.round(billAmount * percent / 100);
+  if (!Number.isFinite(billAmount) || billAmount <= 0 ||
+      !Number.isInteger(percent) || percent < 0 || percent > 100) return null;
+
+  const fractionDigits = tipFractionDigits(country.currency);
+  const scale = 10 ** fractionDigits;
+  const billMinor = Math.round(billAmount * scale);
+  // Round-trip guards against unsupported fractional units. Keep integer
+  // multiplication safely representable even at the maximum 100% tip.
+  if (!Number.isSafeInteger(billMinor) || billMinor <= 0 ||
+      billMinor / scale !== billAmount ||
+      billMinor > Math.floor(Number.MAX_SAFE_INTEGER / 100)) return null;
+
+  const tipMinor = Math.round(billMinor * percent / 100);
 
   let advice: string;
   switch (country.tippingCulture) {
@@ -42,9 +67,10 @@ export function calculateTip(
     flag: country.flag,
     tippingCulture: country.tippingCulture,
     suggestedPercent: percent,
-    tipAmount,
-    totalWithTip: billAmount + tipAmount,
+    tipAmount: tipMinor / scale,
+    totalWithTip: (billMinor + tipMinor) / scale,
     currencySymbol: country.currencySymbol,
+    fractionDigits,
     advice,
   };
 }
