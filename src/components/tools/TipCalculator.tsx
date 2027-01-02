@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { COUNTRIES } from "@/data/countries";
-import { calculateTip, type TipResult } from "@/lib/calculations/tip";
+import { calculateTip, parseTipInput, type TipResult } from "@/lib/calculations/tip";
 
 const QUICK_TIPS = [10, 15, 18, 20] as const;
 
@@ -18,14 +18,10 @@ export default function TipCalculator() {
 
   const result: TipResult | null = useMemo(() => {
     if (!countryCode || !billAmount) return null;
-    const amount = parseFloat(billAmount);
-    if (isNaN(amount) || amount <= 0) return null;
-    const tipPct = customPercent ? parseFloat(customPercent) : undefined;
-    return calculateTip(
-      countryCode,
-      amount,
-      tipPct !== undefined && !isNaN(tipPct) ? tipPct : undefined,
-    );
+    const amount = parseTipInput(billAmount);
+    const tipPct = customPercent === "" ? undefined : parseTipInput(customPercent);
+    if (amount === null || tipPct === null) return null;
+    return calculateTip(countryCode, amount, tipPct);
   }, [countryCode, billAmount, customPercent]);
 
   const handleQuickTip = (pct: number) => {
@@ -62,9 +58,9 @@ export default function TipCalculator() {
             帳單金額（當地貨幣）
           </label>
           <Input
-            type="number"
-            min="0"
-            step="0.01"
+            type="text"
+            inputMode="decimal"
+            aria-label="帳單金額（當地貨幣）"
             placeholder="輸入帳單金額"
             value={billAmount}
             onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
@@ -102,10 +98,9 @@ export default function TipCalculator() {
             自訂小費比例（選填）
           </label>
           <Input
-            type="number"
-            min="0"
-            max="100"
-            step="1"
+            type="text"
+            inputMode="numeric"
+            aria-label="自訂小費比例（選填）"
             placeholder="例如 12"
             value={customPercent}
             onChange={handleCustomChange}
@@ -133,8 +128,8 @@ export default function TipCalculator() {
               <p className="text-3xl font-bold text-accent-500">
                 {result.currencySymbol}
                 {result.tipAmount.toLocaleString(undefined, {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
+                  minimumFractionDigits: result.fractionDigits,
+                  maximumFractionDigits: result.fractionDigits,
                 })}
               </p>
             </div>
@@ -143,8 +138,8 @@ export default function TipCalculator() {
               <p className="text-3xl font-bold text-brand-500">
                 {result.currencySymbol}
                 {result.totalWithTip.toLocaleString(undefined, {
-                  minimumFractionDigits: 2,
-                  maximumFractionDigits: 2,
+                  minimumFractionDigits: result.fractionDigits,
+                  maximumFractionDigits: result.fractionDigits,
                 })}
               </p>
             </div>
@@ -165,7 +160,11 @@ export default function TipCalculator() {
       {/* 空狀態 */}
       {!result && (
         <Card className="p-6 text-center text-gray-400">
-          <p>選擇國家並輸入帳單金額即可計算小費</p>
+          <p role="status">
+            {countryCode && billAmount
+              ? "請輸入大於 0 且符合當地貨幣小數位數的帳單金額，小費比例須為 0 至 100 的整數（留空使用預設比例）。"
+              : "選擇國家並輸入帳單金額即可計算小費"}
+          </p>
         </Card>
       )}
     </div>
