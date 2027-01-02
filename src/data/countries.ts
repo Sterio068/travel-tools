@@ -145,7 +145,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["法語"], flightHours: 15, bestMonths: [5, 6, 9, 10],
     visaLabel: "申根免簽 90 天",
     entryRequirements: "申根區每 180 天內合計最多停留 90 天。ETIAS 目前尚未啟用、也不受理申請。",
-    taxRefund: { available: true, minPurchase: 100, refundPercent: 12, notes: "Global Blue/Planet Tax Free，單店同日滿 €100" },
+    taxRefund: { available: true, minPurchase: 100.01, minPurchaseBasis: "含稅", refundPercent: 12, notes: "法國海關：同一店家同一天含稅超過 €100（€100.01 起算），年滿 16 歲、在法國停留未滿 6 個月；購買月份後第 3 個月底前帶出歐盟，出境時在託運前用 PABLO 機台驗證。退稅比例為扣手續費後的估算值。" },
   },
   {
     code: "IT", flag: "🇮🇹", nameZh: "義大利", nameEn: "Italy",
@@ -158,7 +158,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["義大利語"], flightHours: 14.5, bestMonths: [4, 5, 9, 10],
     visaLabel: "申根免簽 90 天",
     entryRequirements: "申根區每 180 天內合計最多停留 90 天。ETIAS 目前尚未啟用、也不受理申請。",
-    taxRefund: { available: true, minPurchase: 70, refundPercent: 11, notes: "單店同日消費滿 €70（含稅）" },
+    taxRefund: { available: true, minPurchase: 70, refundPercent: 11, notes: "門檻 €70 為站內整理值，尚未在義大利官方頁面確認，請以店家說明為準；出境時經 OTELLO 系統驗證。退稅比例為扣手續費後的估算值。" },
   },
   {
     code: "DE", flag: "🇩🇪", nameZh: "德國", nameEn: "Germany",
@@ -171,7 +171,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["德語"], flightHours: 15, bestMonths: [5, 6, 7, 8, 9],
     visaLabel: "申根免簽 90 天",
     entryRequirements: "申根區每 180 天內合計最多停留 90 天。ETIAS 目前尚未啟用、也不受理申請。",
-    taxRefund: { available: true, minPurchase: 50, refundPercent: 14, notes: "Global Blue/Planet，單筆消費滿 €50（含稅）" },
+    taxRefund: { available: true, minPurchase: 50.01, minPurchaseBasis: "含稅", refundPercent: 14, notes: "德國海關：含稅金額超過 €50（€50.01 起算）；購買月份後第 3 個月底前出口，要託運的商品在第一個出發機場報到前給海關確認。退稅比例為扣手續費後的估算值。" },
   },
   {
     code: "AU", flag: "🇦🇺", nameZh: "澳洲", nameEn: "Australia",

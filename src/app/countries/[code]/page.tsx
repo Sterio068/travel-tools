@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { COUNTRIES, getCountryCodes, getVisaLabel } from "@/data/countries";
 import { getCountryGuide, type CountryGuide } from "@/data/country-guides";
 import { MALAYSIA_BOCA, MALAYSIA_MDAC_PORTAL, MALAYSIA_MDAC_NOTICE, MALAYSIA_MDAC_FAQ, MALAYSIA_MDAC_TRANSITION } from "@/data/malaysia-entry";
-import { ARTICLES } from "@/lib/articles";
+import { INDEXED_ARTICLES } from "@/lib/articles";
 import { buildPageMetadata, type FaqItem } from "@/lib/seo";
 import { formatMoney } from "@/lib/format";
 import { FaqSection } from "@/components/seo/FaqSection";
@@ -184,7 +184,7 @@ export default async function CountryPage({ params }: { params: Promise<{ code: 
   };
 
   const faqs = buildCountryFaqs(country);
-  const countryArticles = ARTICLES.filter(
+  const countryArticles = INDEXED_ARTICLES.filter(
     (a) => a.country === country.code || guide?.relatedArticles.includes(a.slug),
   );
 

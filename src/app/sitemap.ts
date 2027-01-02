@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { ARTICLES } from "@/lib/articles";
+import { INDEXED_ARTICLES } from "@/lib/articles";
 import { TOOLS } from "@/data/constants";
 import { COUNTRIES } from "@/data/countries";
 import { COUNTRY_GUIDES } from "@/data/country-guides";
@@ -44,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  const articlePages: MetadataRoute.Sitemap = ARTICLES.map((article) => ({
+  const articlePages: MetadataRoute.Sitemap = INDEXED_ARTICLES.map((article) => ({
     url: `${SITE_URL}/articles/${article.slug}`,
     lastModified: article.updatedAt || article.publishedAt,
     changeFrequency: "monthly" as const,

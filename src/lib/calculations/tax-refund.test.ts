@@ -84,3 +84,14 @@ describe("Singapore GST-inclusive refund", () => {
     expect(calculateTaxRefund("SG", 99.99, 20)?.netRefund).toBe(0);
   });
 });
+
+describe("EU thresholds are strictly above the stated amount", () => {
+  it.each([
+    ["FR", 100, false],
+    ["FR", 100.01, true],
+    ["DE", 50, false],
+    ["DE", 50.01, true],
+  ] as const)("%s %s → meets minimum %s", (code, amount, expected) => {
+    expect(calculateTaxRefund(code, amount)!.meetsMinimum).toBe(expected);
+  });
+});

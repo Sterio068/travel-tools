@@ -4,7 +4,7 @@ import { AdBanner } from "@/components/ads/AdBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ShareButtons } from "@/components/share/ShareButtons";
 import { ArticleToolCards } from "@/components/articles/ArticleToolCards";
-import { ARTICLES, CATEGORY_LABELS, CATEGORY_COLORS, getRelatedArticles } from "@/lib/articles";
+import { ARTICLES, CATEGORY_LABELS, CATEGORY_COLORS, getRelatedArticles, isArticleIndexable } from "@/lib/articles";
 import { getArticleToolRecommendations } from "@/lib/article-tool-recommendations";
 import { buildPageMetadata, articleSchema, SITE_URL } from "@/lib/seo";
 import { getArticleSourceGuide } from "@/data/article-source-guidance";
@@ -18,12 +18,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const article = ARTICLES.find((a) => a.slug === slug);
   if (!article) return {};
-  return buildPageMetadata({
+  const metadata = buildPageMetadata({
     title: article.title,
     description: article.description,
     keywords: article.keywords,
     path: `/articles/${slug}`,
   });
+  // 尚未逐項查核來源的文章不收錄
+  return isArticleIndexable(slug) ? metadata : { ...metadata, robots: { index: false, follow: true } };
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -34,6 +36,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const related = getRelatedArticles(slug, 3);
   const toolRecommendations = getArticleToolRecommendations(article);
   const sourceGuide = getArticleSourceGuide(article.category);
+  const indexable = isArticleIndexable(slug);
   const articleUrl = `${SITE_URL}/articles/${slug}`;
 
   let Content;
@@ -78,6 +81,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </div>
         </header>
 
+        {!indexable && (
+          <p className="mb-6 rounded-[8px] border border-gold-100 bg-gold-50 px-4 py-3 text-sm leading-7 text-brand-800">
+            本文是本站整理的一般參考，文中的價格與數字為估算值，未逐項附上官方來源（最後更新 {article.updatedAt || article.publishedAt}）。出發前請以官方公告和業者當下的報價為準。
+          </p>
+        )}
+
         <div className="prose-travel">
           <Content />
         </div>
@@ -114,7 +123,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
       <ArticleToolCards recommendations={toolRecommendations} />
 
-      <AdBanner slot="article-bottom" />
+      {indexable && <AdBanner slot="article-bottom" />}
 
       {related.length > 0 && (
         <section className="mt-12">

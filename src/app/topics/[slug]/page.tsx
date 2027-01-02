@@ -12,7 +12,7 @@ import {
   getTopicClusterPath,
   resolveTopicClusterItems,
 } from "@/data/topic-clusters";
-import { ARTICLES, CATEGORY_COLORS, CATEGORY_LABELS } from "@/lib/articles";
+import { INDEXED_ARTICLES, CATEGORY_COLORS, CATEGORY_LABELS } from "@/lib/articles";
 import { buildPageMetadata, topicClusterSchema } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -47,7 +47,7 @@ export default async function TopicClusterPage({
 
   const items = resolveTopicClusterItems(cluster, {
     tools: TOOLS,
-    articles: ARTICLES,
+    articles: INDEXED_ARTICLES,
     countries: COUNTRIES,
   });
   const path = getTopicClusterPath(cluster);

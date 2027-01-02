@@ -45,7 +45,7 @@ export const ARTICLES: ArticleMeta[] = [
     category: "currency",
     keywords: ["日本退稅", "日本退稅新制", "リファンド方式", "免稅", "Tax Free", "日本購物"],
     publishedAt: "2026-04-08",
-    updatedAt: "2026-12-11",
+    updatedAt: "2027-01-02",
     readingMinutes: 8,
     country: "JP",
   },
@@ -72,10 +72,11 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "budget-airline-baggage-tips",
     title: "廉航行李怎麼買最划算？虎航/酷航/樂桃比較",
-    description: "比較各家廉航的行李加購方案，教你用最少錢帶最多行李。",
+    description: "依官網整理台灣虎航、酷航、樂桃的手提行李限制，以及虎航託運行李訂票時、事後、機場購買的價差與共享額度規則。",
     category: "packing",
     keywords: ["廉航行李", "虎航行李", "酷航行李", "樂桃行李", "行李加購"],
     publishedAt: "2026-04-08",
+    updatedAt: "2027-01-02",
     readingMinutes: 7,
   },
   {
@@ -177,10 +178,11 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "cash-limit-entry",
     title: "出國可以帶多少現金？各國入境現金限制",
-    description: "台灣出境與各國入境的現金攜帶限制，超過要申報。",
+    description: "依關務署、日本海關與歐盟官方頁整理：出入台灣的新臺幣、人民幣、外幣申報門檻與沒入規定，以及日本、歐盟的現金申報門檻。",
     category: "safety",
     keywords: ["入境現金限制", "帶多少現金", "外幣限額", "申報"],
     publishedAt: "2026-04-08",
+    updatedAt: "2027-01-02",
     readingMinutes: 6,
   },
   {
@@ -207,10 +209,11 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "europe-tax-refund",
     title: "歐洲退稅 3 步驟：Global Blue/Planet 教學",
-    description: "歐洲退稅的完整流程，從購物到機場退稅，一步步教你拿回退稅金。",
+    description: "依歐盟與法、德、西、義官方頁面整理：各國退稅門檻、3 個月帶出期限，以及 PABLO、DIVA、OTELLO 海關驗證怎麼做。",
     category: "currency",
     keywords: ["歐洲退稅", "Global Blue", "退稅流程"],
     publishedAt: "2026-04-08",
+    updatedAt: "2027-01-02",
     readingMinutes: 8,
   },
   {
@@ -247,10 +250,11 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "passport-lost-overseas",
     title: "護照遺失怎麼辦？海外緊急補發完整流程",
-    description: "在國外護照遺失或被偷的緊急處理步驟，從報案到補發入國證明書。",
+    description: "在國外護照遺失怎麼辦？依外交部領事事務局公告整理：報案、找駐外館處、補發護照或入國證明書的文件與規費，以及回台後補發要注意的事。",
     category: "safety",
     keywords: ["護照遺失", "緊急求助", "海外補發", "入國證明書"],
     publishedAt: "2026-04-08",
+    updatedAt: "2027-01-02",
     readingMinutes: 7,
   },
   {
@@ -301,8 +305,37 @@ export const ARTICLES: ArticleMeta[] = [
   },
 ];
 
+/**
+ * 已逐項對照官方來源查核、內文附來源連結的文章。
+ * 只有這些文章會收錄（index）、列在文章列表與主題頁、進 sitemap、顯示廣告。
+ * 其餘文章保留網址但設為 noindex，等補上可查證的來源後再加入此清單。
+ */
+export const INDEXED_ARTICLE_SLUGS: ReadonlySet<string> = new Set([
+  "taiwan-passport-visa-free",
+  "korea-entry-requirements",
+  "schengen-entry-requirements",
+  "visit-japan-web-guide",
+  "japan-tax-refund-guide",
+  "jr-pass-guide-2026",
+  "lunar-new-year-2027-travel",
+  "power-bank-flight-rules",
+  "plug-voltage-guide",
+  "taiwan-customs-rules",
+  "cash-limit-entry",
+  "passport-lost-overseas",
+  "europe-tax-refund",
+  "budget-airline-baggage-tips",
+]);
+
+export function isArticleIndexable(slug: string): boolean {
+  return INDEXED_ARTICLE_SLUGS.has(slug);
+}
+
+/** 可收錄文章（列表、主題頁、國家頁、搜尋、sitemap 用） */
+export const INDEXED_ARTICLES: ArticleMeta[] = ARTICLES.filter((a) => isArticleIndexable(a.slug));
+
 export function getAllArticles(): ArticleMeta[] {
-  return [...ARTICLES].sort(
+  return [...INDEXED_ARTICLES].sort(
     (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
   );
 }
@@ -312,13 +345,13 @@ export function getArticleBySlug(slug: string): ArticleMeta | undefined {
 }
 
 export function getArticlesByCategory(category: ArticleCategory): ArticleMeta[] {
-  return ARTICLES.filter((a) => a.category === category);
+  return INDEXED_ARTICLES.filter((a) => a.category === category);
 }
 
 export function getRelatedArticles(slug: string, limit = 3): ArticleMeta[] {
   const current = getArticleBySlug(slug);
   if (!current) return [];
-  return ARTICLES
+  return INDEXED_ARTICLES
     .filter((a) => a.slug !== slug && a.category === current.category)
     .slice(0, limit);
 }

@@ -116,6 +116,7 @@ export const TOPIC_CLUSTERS: TopicCluster[] = [
       "japan-budget-breakdown",
       "bangkok-budget-breakdown",
       "cash-limit-entry",
+      "japan-tax-refund-guide",
     ],
     countryCodes: ["JP", "KR", "TH", "SG", "US", "FR"],
     faqs: [

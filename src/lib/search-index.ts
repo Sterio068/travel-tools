@@ -1,4 +1,4 @@
-import { ARTICLES, CATEGORY_LABELS } from "@/lib/articles";
+import { INDEXED_ARTICLES, CATEGORY_LABELS } from "@/lib/articles";
 import { TOOLS } from "@/data/constants";
 import { COUNTRIES } from "@/data/countries";
 import { TOPIC_CLUSTERS, getTopicClusterPath } from "@/data/topic-clusters";
@@ -26,7 +26,7 @@ export function getSearchIndex(): SearchItem[] {
     });
   }
 
-  for (const article of ARTICLES) {
+  for (const article of INDEXED_ARTICLES) {
     items.push({
       title: article.title,
       description: article.description,
