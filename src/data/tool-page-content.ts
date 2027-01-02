@@ -294,7 +294,7 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
       path: "/tools/esim",
     },
     groupId: "entry",
-    updatedAt: "2026-06-12",
+    updatedAt: "2027-01-02",
     primaryAction: "比較出國上網方案",
     answerTitle: "eSIM、實體 SIM、Wi-Fi 分享器怎麼選？",
     answer: "單人自由行且手機支援 eSIM 時，eSIM 通常最方便；需要當地電話號碼或手機不支援 eSIM 時，可看實體 SIM；多人同行、平板筆電也要連網時，Wi-Fi 分享器仍有優勢。",
@@ -304,7 +304,13 @@ export const TOOL_PAGE_CONTENT: Record<string, ToolPageContent> = {
       { name: "比較三種方案", text: "同時看方便性、當地電話需求、共享裝置與估算成本。" },
     ],
     checklist: ["eSIM 安裝後通常不可轉移到另一支手機。", "多數旅遊 eSIM 只提供上網，不含當地電話。", "Wi-Fi 分享器適合多人共用，但分開行動時較不方便。"],
-    sources: ["旅遊 eSIM、SIM 卡與 Wi-Fi 分享器常見方案區間", "使用者輸入的旅程條件與本機估算"],
+    sources: [
+      { label: "Apple：Using Dual SIM with an eSIM", href: "https://support.apple.com/en-us/109317" },
+      { label: "Apple：出國旅行時使用 eSIM", href: "https://support.apple.com/en-us/118227" },
+      { label: "Google：Pixel 使用兩張 SIM 卡", href: "https://support.google.com/pixelphone/answer/9449293?hl=zh-Hant" },
+      { label: "中華電信：國際漫遊注意事項", href: "https://www.cht.com.tw/home/consumer/mobservice/roaming/266" },
+      "費用為本站整理的估算區間，不是業者報價；以上來源 2027-01-02 核對",
+    ],
   },
   baggage: {
     slug: "baggage",

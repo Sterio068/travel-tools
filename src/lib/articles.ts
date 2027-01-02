@@ -143,11 +143,12 @@ export const ARTICLES: ArticleMeta[] = [
   {
     slug: "esim-vs-sim-card",
     title: "eSIM vs 實體 SIM 卡：出國上網怎麼選？",
-    description: "eSIM 和實體 SIM 的優缺點比較，教你依目的地和需求選出最適合的上網方式。",
+    description: "依 Apple、Google、Samsung 與中華電信官方說明整理：哪些手機能用 eSIM、怎麼保留台灣門號、漫遊沒申請方案會怎麼計費，以及四種出國上網方式怎麼選。",
     category: "tech",
     keywords: ["eSIM", "出國上網", "SIM卡", "WiFi分享器"],
     publishedAt: "2026-04-08",
-    readingMinutes: 7,
+    updatedAt: "2027-01-02",
+    readingMinutes: 6,
   },
   {
     slug: "best-exchange-method",

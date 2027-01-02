@@ -23,6 +23,7 @@ export const INDEXED_ARTICLE_SLUGS: ReadonlySet<string> = new Set([
   "passport-lost-overseas",
   "europe-tax-refund",
   "budget-airline-baggage-tips",
+  "esim-vs-sim-card",
 ]);
 
 
