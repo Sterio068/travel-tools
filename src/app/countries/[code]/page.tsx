@@ -57,7 +57,9 @@ function buildCountryFaqs(country: CountryInfo): FaqItem[] {
   if (country.taxRefund.available) {
     faqs.push({
       question: `${country.nameZh}怎麼退稅？`,
-      answer: `${country.nameZh}退稅門檻：${formatTaxRefundThreshold(country) || "依店家而定"}。${country.taxRefund.notes || ""}`,
+      answer: formatTaxRefundThreshold(country)
+        ? `${country.nameZh}退稅門檻：${formatTaxRefundThreshold(country)}。${country.taxRefund.notes || ""}`
+        : country.taxRefund.notes || `${country.nameZh}的退稅規定本站尚未整理。`,
     });
   }
   faqs.push({

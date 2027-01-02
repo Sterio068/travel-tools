@@ -44,8 +44,25 @@ export function formatTaxRefundThreshold(country: CountryLike): string {
   return taxRefund.minExclusive ? `超過 ${amount}${basis}` : `${amount} 以上${basis}`;
 }
 
-function roundCents(value: number): number {
-  return Math.round(value * 100) / 100;
+/** 各貨幣可用的小數位數（ISO 4217 最小單位）；未列出的貨幣為 2 位 */
+const ZERO_DECIMAL_CURRENCIES = new Set(["JPY", "KRW", "VND", "IDR"]);
+
+export function currencyDecimals(currency: string): number {
+  return ZERO_DECIMAL_CURRENCIES.has(currency) ? 0 : 2;
+}
+
+/** 金額的小數位數是否符合該貨幣的最小單位（例如日圓只能是整數、歐元最多兩位） */
+export function isValidCurrencyAmount(amount: number, currency: string): boolean {
+  if (!Number.isFinite(amount) || amount < 0) return false;
+  const factor = 10 ** currencyDecimals(currency);
+  const scaled = amount * factor;
+  if (!Number.isSafeInteger(Math.round(scaled))) return false;
+  return Math.abs(scaled - Math.round(scaled)) < 1e-6;
+}
+
+function roundTo(value: number, decimals: number): number {
+  const factor = 10 ** decimals;
+  return Math.round(value * factor) / factor;
 }
 
 export function calculateTaxRefund(
@@ -55,7 +72,8 @@ export function calculateTaxRefund(
 ): TaxRefundResult | null {
   const country = COUNTRIES.find((c) => c.code === countryCode);
   if (!country) return null;
-  if (purchaseAmount < 0 || !Number.isSafeInteger(Math.round(purchaseAmount * 100))) return null;
+  if (!isValidCurrencyAmount(purchaseAmount, country.currency)) return null;
+  const decimals = currencyDecimals(country.currency);
 
   const { taxRefund } = country;
   const calcMode: TaxRefundCalcMode = taxRefund.calc ?? "threshold";
@@ -111,15 +129,16 @@ export function calculateTaxRefund(
     };
   }
 
-  const estimatedRefund = roundCents(
+  const estimatedRefund = roundTo(
     calcMode === "inclusive"
       ? (purchaseAmount * rate) / (100 + rate)
       : (purchaseAmount * rate) / 100,
+    decimals,
   );
   const feeKnown =
     typeof feePercent === "number" && Number.isFinite(feePercent) && feePercent >= 0 && feePercent <= 100;
-  const refundFee = feeKnown ? roundCents((estimatedRefund * feePercent) / 100) : null;
-  const netRefund = refundFee === null ? null : roundCents(estimatedRefund - refundFee);
+  const refundFee = feeKnown ? roundTo((estimatedRefund * feePercent) / 100, decimals) : null;
+  const netRefund = refundFee === null ? null : roundTo(estimatedRefund - refundFee, decimals);
 
   return {
     ...base,

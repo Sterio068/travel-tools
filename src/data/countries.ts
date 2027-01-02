@@ -28,7 +28,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["韓語"], flightHours: 2.5, bestMonths: [4, 5, 9, 10],
     visaLabel: "免簽 90 天",
     entryRequirements: "免簽 90 天。韓國 K-ETA 暫時免申請措施已公告延長至 2027-12-31，是否屬免申請對象以 K-ETA 官網依國籍顯示為準。",
-    taxRefund: { available: true, calc: "threshold", minPurchase: 15000, notes: "韓國觀光公社：購買金額 ₩15,000 以上，商品須在 3 個月內帶出韓國；即時退稅適用單筆未滿 ₩1,000,000 的購買。官方說明實際退回約為購買總額的 5%～8%（依金額級距與退稅業者而定），本站不估算金額。" },
+    taxRefund: { available: true, calc: "threshold", minPurchase: 15000, notes: "韓國觀光公社：購買金額 ₩15,000 以上，商品須在 3 個月內帶出韓國；即時退稅適用單筆未滿 ₩1,000,000、合計 ₩5,000,000 以內的購買。官方說明實際退回約為購買總額的 5%～8%（依金額級距與退稅業者而定），本站不估算金額。" },
   },
   {
     code: "TH", flag: "🇹🇭", nameZh: "泰國", nameEn: "Thailand",
@@ -41,7 +41,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["泰語"], flightHours: 4, bestMonths: [11, 12, 1, 2],
     visaLabel: "免簽 30 天",
     entryRequirements: "免簽 30 天；入境前須在泰國移民局官方網站免費填寫數位入境卡 TDAC。",
-    taxRefund: { available: true, calc: "threshold", minPurchase: 2000, minPurchaseBasis: "含稅", notes: "泰國稅務廳：在 VAT REFUND FOR TOURISTS 商店同一店家同一天含稅 ฿2,000 以上，購買日起 60 天內隨身帶出泰國；購買總額達 ฿20,000 以上，託運前要把商品、P.P.10 表和發票正本給海關查驗。實拿金額依官方退稅表扣除手續費，本站不估算。" },
+    taxRefund: { available: true, calc: "threshold", minPurchase: 2000, minPurchaseBasis: "含稅", notes: "泰國稅務廳：在 VAT REFUND FOR TOURISTS 商店同一店家同一天含稅 ฿2,000 以上，購買日起 60 天內隨身帶出泰國；購買總額達 ฿20,000 以上，託運前要把商品、P.P.10 表和發票正本給海關查驗；指定精品每件達 ฿40,000、其他隨身商品每件達 ฿100,000，過出境檢查後要到退稅辦公室再出示。實拿金額依官方退稅表扣除手續費，本站不估算。" },
   },
   {
     code: "VN", flag: "🇻🇳", nameZh: "越南", nameEn: "Vietnam",
@@ -158,7 +158,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["義大利語"], flightHours: 14.5, bestMonths: [4, 5, 9, 10],
     visaLabel: "申根免簽 90 天",
     entryRequirements: "申根區每 180 天內合計最多停留 90 天。ETIAS 目前尚未啟用、也不受理申請。",
-    taxRefund: { available: true, calc: "threshold", minPurchase: 70, minExclusive: true, minPurchaseBasis: "每張發票", notes: "義大利海關：每張發票的商品金額必須超過 €70（2024/1/31 以前是 €154.94），商品要在開立發票後第 3 個月底前帶出歐盟，出境時經 OTELLO 系統取得海關驗證；持聯程登機證先飛歐盟境內再轉機出境的旅客，可在義大利出發機場辦理。退稅公司會從退稅額扣除服務費，本站不估算金額。" },
+    taxRefund: { available: true, calc: "threshold", minPurchase: 70, minExclusive: true, minPurchaseBasis: "含稅，每張發票", notes: "義大利海關：每張發票的含稅金額必須超過 €70（2024/1/31 以前是 €154.94），商品要在開立發票後 3 個月內帶出歐盟，出境時經 OTELLO 系統取得電子驗證：發票有退稅公司標誌的到該公司櫃台，沒有標誌的直接到海關櫃台。持聯程登機證、行李直掛的旅客可在義大利出發機場辦理。退稅公司會從退稅額扣除服務費，本站不估算金額。" },
   },
   {
     code: "DE", flag: "🇩🇪", nameZh: "德國", nameEn: "Germany",
@@ -171,7 +171,7 @@ export const COUNTRIES: CountryInfo[] = [
     languages: ["德語"], flightHours: 15, bestMonths: [5, 6, 7, 8, 9],
     visaLabel: "申根免簽 90 天",
     entryRequirements: "申根區每 180 天內合計最多停留 90 天。ETIAS 目前尚未啟用、也不受理申請。",
-    taxRefund: { available: true, calc: "threshold", minPurchase: 50, minExclusive: true, minPurchaseBasis: "含稅", notes: "德國海關：含稅金額必須超過 €50，購買月份後第 3 個月底前出口；要託運的商品在第一個出發機場報到前給海關確認，隨身商品在最後一個離開歐盟的機場確認。實拿金額依退稅公司而定，本站不估算。" },
+    taxRefund: { available: true, calc: "threshold", minPurchase: 50, minExclusive: true, minPurchaseBasis: "含稅", notes: "德國海關：含稅金額必須超過 €50，購買月份後第 3 個月底前出口；要託運的商品在交付託運前給海關確認（例如法蘭克福機場是報到時告知退稅，行李貼標籤後交還旅客，再帶去給海關查驗），隨身商品在最後一個離開歐盟的機場確認。實拿金額依退稅公司而定，本站不估算。" },
   },
   {
     code: "AU", flag: "🇦🇺", nameZh: "澳洲", nameEn: "Australia",

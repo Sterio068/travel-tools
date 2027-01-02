@@ -115,7 +115,7 @@ describe("formatTaxRefundThreshold", () => {
   it("writes strict thresholds as 'more than'", () => {
     expect(formatTaxRefundThreshold(get("FR"))).toBe("超過 €100（含稅）");
     expect(formatTaxRefundThreshold(get("DE"))).toBe("超過 €50（含稅）");
-    expect(formatTaxRefundThreshold(get("IT"))).toBe("超過 €70（每張發票）");
+    expect(formatTaxRefundThreshold(get("IT"))).toBe("超過 €70（含稅，每張發票）");
   });
 
   it("writes inclusive thresholds as 'or more'", () => {
@@ -126,5 +126,23 @@ describe("formatTaxRefundThreshold", () => {
     for (const c of COUNTRIES) {
       expect(Object.keys(c.taxRefund)).not.toContain("refundPercent");
     }
+  });
+});
+
+describe("amounts follow each currency's smallest unit", () => {
+  it("rejects more than two decimals for euros", () => {
+    expect(calculateTaxRefund("FR", 100.001)).toBeNull();
+    expect(calculateTaxRefund("FR", 100.01)!.meetsMinimum).toBe(true);
+  });
+
+  it("accepts only whole yen and won", () => {
+    expect(calculateTaxRefund("JP", 5000.5)).toBeNull();
+    expect(calculateTaxRefund("KR", 15000.5)).toBeNull();
+  });
+
+  it("estimates Japanese tax in whole yen", () => {
+    expect(calculateTaxRefund("JP", 5001)!.estimatedRefund).toBe(500);
+    expect(calculateTaxRefund("JP", 5005)!.estimatedRefund).toBe(501);
+    expect(calculateTaxRefund("JP", 10000, 23)).toMatchObject({ refundFee: 230, netRefund: 770 });
   });
 });
